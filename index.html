@@ -27,8 +27,6 @@
       color: var(--text);
       min-height: 100dvh;
     }
-
-    /* Экран входа с нейтральным новогодним баннером */
     .lock {
       max-width: 370px; margin: 11vh auto; padding: 22px; border-radius: 26px;
       background: var(--card); border: 1px solid rgba(240,207,149,.38);
@@ -42,10 +40,7 @@
         linear-gradient(135deg, #1b3a34, #281b3d 65%, #4a1d28);
       border: 1px solid rgba(240,207,149,.35);
     }
-    .garland {
-      display: flex; justify-content: space-around; font-size: 13px; letter-spacing: 2px;
-      margin-bottom: 6px; opacity: .95;
-    }
+    .garland { display: flex; justify-content: space-around; font-size: 13px; letter-spacing: 2px; margin-bottom: 6px; }
     .xmas-title { margin: 0; font-size: 18px; font-weight: 800; color: var(--accent); }
     .xmas-sub { margin: 4px 0 0; font-size: 12px; color: #e2e8f0; opacity: .9; }
 
@@ -82,7 +77,6 @@
     .stat small { color: var(--muted); font-size: 11px; }
     .stat b { display: block; color: var(--accent); font-size: 16px; margin-top: 2px; }
 
-    /* Главное меню */
     .menu-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .menu-card {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -102,7 +96,6 @@
     .screen-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
     .screen-title { font-weight: 800; color: var(--accent); font-size: 15px; }
 
-    /* Полноэкранный режим чата */
     .app.chat-fullscreen { max-width: 100%; padding: 0; gap: 0; height: 100dvh; }
     .app.chat-fullscreen > header,
     .app.chat-fullscreen > .stats { display: none; }
@@ -111,10 +104,7 @@
     }
     .app.chat-fullscreen #mainChatLog { flex: 1; max-height: none; min-height: 0; }
 
-    .turn-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; color: var(--muted); margin-bottom: 8px; gap: 8px;
-    }
+    .turn-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 8px; gap: 8px; }
     .board {
       display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr));
       width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden;
@@ -146,7 +136,6 @@
     .media-actions { margin-top: 4px; display: flex; gap: 6px; }
     .mini-btn { width: auto; margin: 0; padding: 4px 8px; font-size: 10px; border-radius: 8px; }
 
-    /* 3D подарки */
     .shop-3d { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; perspective: 800px; }
     .gift-3d {
       margin: 0; padding: 14px 10px; border-radius: 18px;
@@ -194,7 +183,6 @@
       <div class="stat"><small>♟️ Партий</small><b id="gamesPlayed">0</b></div>
     </div>
 
-    <!-- Главное меню -->
     <section class="card" id="screen-menu">
       <div class="screen-head">
         <span class="screen-title">Меню</span>
@@ -219,7 +207,6 @@
       </div>
     </section>
 
-    <!-- Экран: Играть -->
     <section class="card hidden" id="screen-game">
       <div class="screen-head">
         <button class="pill secondary back-btn">← Меню</button>
@@ -242,7 +229,6 @@
       </div>
     </section>
 
-    <!-- Экран: Чат (во весь экран) -->
     <section class="card hidden" id="screen-chat">
       <div class="screen-head">
         <button class="pill secondary back-btn">← Меню</button>
@@ -267,7 +253,6 @@
       </div>
     </section>
 
-    <!-- Экран: Магазин 3D-подарков -->
     <section class="card hidden" id="screen-shop">
       <div class="screen-head">
         <button class="pill secondary back-btn">← Меню</button>
@@ -284,7 +269,6 @@
       <div class="log" id="giftLog" style="margin-top:8px;"></div>
     </section>
 
-    <!-- Экран: Админ -->
     <section class="card hidden" id="screen-admin">
       <div class="screen-head">
         <button class="pill secondary back-btn">← Меню</button>
@@ -341,37 +325,48 @@
     document.querySelectorAll('.nigor-btn').forEach(btn => btn.onclick = closeBotCompletely);
 
     document.getElementById('loginBtn').onclick = async () => {
+      const errEl = document.getElementById('lockErr');
       const pin = document.getElementById('pin').value.trim();
-      const res = await fetch(`${API_URL}/api/auth`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId, name: userName, pin })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        document.getElementById('lockErr').textContent = data.error || 'Ошибка входа';
-        return;
+      errEl.textContent = 'Проверка...';
+
+      try {
+        const res = await fetch(`${API_URL}/api/auth`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId, name: userName, pin })
+        });
+        const raw = await res.text();
+        let data = {};
+        try { data = raw ? JSON.parse(raw) : {}; } catch {}
+
+        if (!res.ok) {
+          errEl.textContent = data.error || `Ошибка сервера (${res.status})`;
+          return;
+        }
+        myRole = data.role || 'partner';
+        document.getElementById('lock').style.display = 'none';
+        document.getElementById('app').style.display = 'flex';
+        openScreen('menu');
+
+        const roleText = myRole === 'admin' ? 'Админ' : 'Игрок';
+        const colorText = myColor() === 'w' ? 'белые' : 'жёлтые';
+        document.getElementById('roleLabel').textContent = `${userName} • ${roleText} • ${colorText}`;
+        const isAdmin = myRole === 'admin';
+        document.getElementById('openAdminBtn').classList.toggle('hidden', !isAdmin);
+        document.getElementById('adminBox').classList.toggle('hidden', !isAdmin);
+        document.getElementById('noAdmin').classList.toggle('hidden', isAdmin);
+        renderSavedGifs();
+        sync();
+        setInterval(sync, 2500);
+      } catch {
+        errEl.textContent = 'Сервер не отвечает. Повторите через пару секунд.';
       }
-      myRole = data.role;
-      document.getElementById('lock').style.display = 'none';
-      document.getElementById('app').style.display = 'flex';
-      openScreen('menu');
-      const roleText = myRole === 'admin' ? 'Админ' : 'Игрок';
-      const colorText = myColor() === 'w' ? 'белые' : 'жёлтые';
-      document.getElementById('roleLabel').textContent = `${userName} • ${roleText} • ${colorText}`;
-      const isAdmin = myRole === 'admin';
-      document.getElementById('openAdminBtn').classList.toggle('hidden', !isAdmin);
-      document.getElementById('adminBox').classList.toggle('hidden', !isAdmin);
-      document.getElementById('noAdmin').classList.toggle('hidden', isAdmin);
-      renderSavedGifs();
-      sync();
-      setInterval(sync, 2500);
     };
 
     function getClearedAt() { return Number(localStorage.getItem('nihola_cleared_at') || 0); }
     document.getElementById('clearBothChatsBtn').onclick = async () => {
       if (!confirm('Удалить оба чата (главный и игровой) навсегда?')) return;
-      const now = Date.now();
-      localStorage.setItem('nihola_cleared_at', String(now));
+      localStorage.setItem('nihola_cleared_at', String(Date.now()));
       await fetch(`${API_URL}/api/chat/clear`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId, channel: 'all', permanent: true })
@@ -404,4 +399,184 @@
       });
     }
 
-    async function sendChat(c
+    async function sendChat(channel, inputId, forceGifUrl = '') {
+      const inp = document.getElementById(inputId);
+      const raw = (forceGifUrl || inp.value).trim();
+      if (!raw) return;
+      if (!forceGifUrl) inp.value = '';
+
+      let payload = { userId, sender: userName, text: raw, channel, ts: Date.now() };
+      if (forceGifUrl || (/^https?:\/\//i.test(raw) && /\.(gif|mp4|webm)(\?|$)/i.test(raw))) {
+        if (!isSafeMediaUrl(raw)) return;
+        const isVideo = /\.(mp4|webm)(\?|$)/i.test(raw);
+        payload = { ...payload, mediaType: isVideo ? 'video' : 'gif', mediaUrl: raw };
+      }
+      await fetch(`${API_URL}/api/chat`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      });
+      sync();
+    }
+
+    document.getElementById('sendMainChat').onclick = () => sendChat('main', 'mainChatInput');
+    document.getElementById('sendGameChat').onclick = () => sendChat('game', 'gameChatInput');
+    document.getElementById('gifUrlBtn').onclick = () => {
+      const url = document.getElementById('mainChatInput').value.trim();
+      if (!isSafeMediaUrl(url)) { tg?.showAlert?.('Вставьте https-ссылку на GIF'); return; }
+      sendChat('main', 'mainChatInput', url);
+    };
+    document.querySelectorAll('#gifPresets .gif-chip').forEach(chip => {
+      chip.onclick = () => sendChat('main', 'mainChatInput', chip.dataset.gif);
+    });
+
+    document.querySelectorAll('.gift-3d').forEach(btn => {
+      btn.onclick = async () => {
+        const res = await fetch(`${API_URL}/api/gift`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId, giftTitle: btn.dataset.title, price: Number(btn.dataset.price) })
+        });
+        const data = await res.json();
+        document.getElementById('shopMsg').textContent = res.ok ? `Отправлено: ${btn.dataset.title}` : (data.error || 'Ошибка');
+        sync();
+      };
+    });
+
+    document.getElementById('giveDiamondsBtn').onclick = async () => {
+      const targetUserId = Number(document.getElementById('targetUser').value);
+      const amount = Number(document.getElementById('diamondAmount').value);
+      const res = await fetch(`${API_URL}/api/admin/diamonds`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ adminId: userId, targetUserId, amount })
+      });
+      const data = await res.json();
+      document.getElementById('adminMsg').textContent = res.ok ? 'Баланс обновлён' : (data.error || 'Ошибка');
+      sync();
+    };
+
+    document.getElementById('winBtn').onclick = async () => {
+      await fetch(`${API_URL}/api/streak/win`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId, winnerId: userId })
+      });
+      sync();
+    };
+
+    document.getElementById('inviteBtn').onclick = async () => {
+      const res = await fetch(`${API_URL}/api/invite`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId, name: userName })
+      });
+      const data = await res.json();
+      tg?.showAlert?.(res.ok ? 'Вызов отправлен!' : (data.error || 'Подожди'));
+    };
+
+    function escapeHtml(s = '') {
+      return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    async function sync() {
+      const res = await fetch(`${API_URL}/api/sync?userId=${userId}`);
+      if (!res.ok) return;
+      const data = await res.json();
+
+      document.getElementById('myDiamonds').textContent = data.diamonds?.[String(userId)] ?? 0;
+      document.getElementById('myStreak').textContent = data.streaks?.[String(userId)] ?? 0;
+      document.getElementById('gamesPlayed').textContent = data.streaks?.gamesPlayed ?? 0;
+
+      const clearedAt = getClearedAt();
+      const msgs = (data.messages || []).filter(m => (m.ts || 0) > clearedAt);
+
+      const renderMsgs = (list) => list.map(m => {
+        const url = m.mediaUrl || (/^https:\/\//i.test(m.text || '') ? m.text.trim() : '');
+        let media = '', saveBtn = '';
+        if (url && isSafeMediaUrl(url)) {
+          media = m.mediaType === 'video'
+            ? `<video src="${escapeHtml(url)}" autoplay loop muted playsinline></video>`
+            : `<img src="${escapeHtml(url)}" alt="GIF" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{textContent:'GIF не загрузился: ${escapeHtml(url)}'}))" />`;
+          saveBtn = `<div class="media-actions"><button class="mini-btn secondary" onclick="saveGif('${escapeHtml(url)}')">⭐ В Мои GIF</button></div>`;
+        }
+        const caption = url && m.text === url ? '' : escapeHtml(m.text || '');
+        return `<div class="msg"><small>${escapeHtml(m.sender)} • ${escapeHtml(m.time || '')}</small>${caption}${media}${saveBtn}</div>`;
+      }).join('');
+
+      document.getElementById('mainChatLog').innerHTML = renderMsgs(msgs.filter(m => m.channel !== 'game'));
+      document.getElementById('gameChatLog').innerHTML = renderMsgs(msgs.filter(m => m.channel === 'game'));
+
+      document.getElementById('giftLog').innerHTML = (data.gifts || []).slice().reverse()
+        .map(g => `<div class="msg"><small>${escapeHtml(g.from)} • ${escapeHtml(g.time || '')}</small>${escapeHtml(g.giftTitle)} (${Number(g.price) || 0} 💎)</div>`).join('');
+    }
+
+    let board = [], sel = null, turn = 'w';
+    function initBoard() {
+      board = Array.from({ length: 8 }, (_, r) =>
+        Array.from({ length: 8 }, (_, c) => ((r + c) % 2 === 1 ? (r < 3 ? 'b' : r > 4 ? 'w' : '') : ''))
+      );
+      sel = null; turn = 'w'; renderBoard();
+    }
+    function canControlColor(color) { return freeSeatMode ? true : (turn === myColor() && color === myColor()); }
+    function renderBoard() {
+      const el = document.getElementById('board');
+      el.innerHTML = '';
+      const turnText = turn === 'w' ? 'белые' : 'жёлтые';
+      const lockHint = freeSeatMode ? ' (оба цвета)' : (turn === myColor() ? ' (ваш ход)' : ' (ждём соперника)');
+      document.getElementById('turnStatus').textContent = `Ход: ${turnText}${lockHint}`;
+
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+        const cell = document.createElement('div');
+        cell.className = `cell ${(r + c) % 2 === 1 ? 'dark' : 'light'}`;
+        if (sel && sel[0] === r && sel[1] === c) cell.classList.add('sel');
+        const p = board[r][c];
+        if (p) {
+          const piece = document.createElement('div');
+          piece.className = `piece ${p[0]}`;
+          if (p.endsWith('k')) piece.textContent = '♛';
+          cell.appendChild(piece);
+        }
+        cell.onclick = () => {
+          if (!sel) { if (board[r][c] && board[r][c][0] === turn && canControlColor(turn)) { sel = [r, c]; renderBoard(); } return; }
+          const [sr, sc] = sel;
+          const piece = board[sr][sc];
+          const isKing = piece?.endsWith('k');
+          const dr = r - sr, dc = Math.abs(c - sc);
+          const stepR = Math.sign(dr), stepC = Math.sign(c - sc);
+          if (piece && !board[r][c] && (r + c) % 2 === 1 && canControlColor(turn)) {
+            let moved = false;
+            if (!isKing) {
+              const forward = turn === 'w' ? -1 : 1;
+              if (dc === 1 && dr === forward) { board[r][c] = piece; board[sr][sc] = ''; moved = true; }
+              else if (dc === 2 && Math.abs(dr) === 2) {
+                const mr = (r + sr) / 2, mc = (c + sc) / 2;
+                if (board[mr][mc] && board[mr][mc][0] !== turn) { board[r][c] = piece; board[sr][sc] = ''; board[mr][mc] = ''; moved = true; }
+              }
+            } else if (dc > 0 && dc === Math.abs(dr)) {
+              let enemies = [], rr = sr + stepR, cc = sc + stepC;
+              while (rr !== r && cc !== c) {
+                const cp = board[rr][cc];
+                if (cp) { if (cp[0] === turn) { enemies = ['blocked']; break; } enemies.push([rr, cc]); }
+                rr += stepR; cc += stepC;
+              }
+              if (enemies.length === 0) { board[r][c] = piece; board[sr][sc] = ''; moved = true; }
+              else if (enemies.length === 1 && enemies[0] !== 'blocked') {
+                const [er, ec] = enemies[0];
+                board[r][c] = piece; board[sr][sc] = ''; board[er][ec] = ''; moved = true;
+              }
+            }
+            if (moved) {
+              if ((turn === 'w' && r === 0) || (turn === 'b' && r === 7)) board[r][c] = `${turn}k`;
+              turn = turn === 'w' ? 'b' : 'w';
+            }
+          }
+          sel = null; renderBoard();
+        };
+        el.appendChild(cell);
+      }
+    }
+    document.getElementById('modeBtn').onclick = () => {
+      freeSeatMode = !freeSeatMode;
+      document.getElementById('modeBtn').textContent = freeSeatMode ? '2 игрока' : 'Свой цвет';
+      sel = null; renderBoard();
+    };
+    document.getElementById('resetBtn').onclick = initBoard;
+    initBoard();
+  </script>
+</body>
+</html>
