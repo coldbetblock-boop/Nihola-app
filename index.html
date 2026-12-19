@@ -8,8 +8,8 @@
     :root {
       --bg1: #0b1122;
       --bg2: #1c132c;
-      --card: rgba(20, 27, 50, 0.88);
-      --glass: rgba(255, 255, 255, 0.04);
+      --card: rgba(20, 27, 50, 0.9);
+      --glass: rgba(255, 255, 255, 0.05);
       --accent: #f0cf95;
       --accent-2: #c6924b;
       --emerald: #34d399;
@@ -44,9 +44,9 @@
     button {
       border: 0; font-weight: 700; cursor: pointer;
       background: linear-gradient(135deg, #f7dfaf, var(--accent-2)); color: #141726;
-      transition: transform .12s ease, filter .12s ease;
+      transition: transform .15s ease, filter .15s ease;
     }
-    button:active { transform: scale(.98); filter: brightness(.95); }
+    button:active { transform: scale(.97); filter: brightness(.95); }
 
     .app { display: none; max-width: 500px; margin: 0 auto; padding: 12px; gap: 10px; flex-direction: column; }
     header, .card {
@@ -56,7 +56,7 @@
     }
     header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .row { display: flex; gap: 8px; align-items: center; }
-    .pill { width: auto; margin: 0; padding: 8px 12px; font-size: 12px; border-radius: 12px; white-space: nowrap; }
+    .pill { width: auto; margin: 0; padding: 8px 11px; font-size: 12px; border-radius: 12px; white-space: nowrap; }
 
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat {
@@ -66,9 +66,27 @@
     .stat small { color: var(--muted); font-size: 11px; }
     .stat b { display: block; color: var(--accent); font-size: 16px; margin-top: 2px; }
 
-    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .tab { margin: 0; padding: 9px 4px; font-size: 12px; background: rgba(11,16,32,.9); color: var(--muted); border: 1px solid rgba(240,207,149,.14); }
-    .tab.active { background: linear-gradient(135deg, #f7dfaf, var(--accent-2)); color: #141726; border-color: transparent; }
+    /* Главное меню */
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .menu-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px; border-radius: 20px; text-align: left; margin: 0;
+      background: linear-gradient(145deg, rgba(35, 47, 84, 0.9), rgba(15, 20, 38, 0.95));
+      border: 1px solid rgba(240,207,149,.32); color: var(--text);
+      box-shadow: 0 14px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+      transform: perspective(700px) rotateX(2deg);
+    }
+    .menu-card:active { transform: perspective(700px) rotateX(0deg) scale(.98); }
+    .menu-icon {
+      width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-size: 24px;
+      background: linear-gradient(135deg, rgba(247,223,175,.25), rgba(198,146,75,.12));
+      border: 1px solid rgba(240,207,149,.35); flex-shrink: 0;
+    }
+    .menu-card b { display: block; font-size: 16px; color: var(--accent); }
+    .menu-card small { color: var(--muted); font-size: 12px; }
+
+    .screen-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .screen-title { font-weight: 800; color: var(--accent); font-size: 15px; }
 
     .turn-bar {
       display: flex; justify-content: space-between; align-items: center;
@@ -78,12 +96,8 @@
       display: grid;
       grid-template-columns: repeat(8, minmax(0, 1fr));
       grid-template-rows: repeat(8, minmax(0, 1fr));
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 14px;
-      overflow: hidden;
+      width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden;
       border: 2px solid rgba(240,207,149,.75);
-      box-shadow: inset 0 0 0 1px rgba(0,0,0,.45);
     }
     .cell {
       width: 100%; height: 100%; min-width: 0; min-height: 0;
@@ -100,23 +114,49 @@
     .piece.w { background: radial-gradient(circle at 32% 28%, #ffffff, #cdd6e8); border: 2px solid #8f9bb5; color: #1b2438; }
     .piece.b { background: radial-gradient(circle at 32% 28%, #ffe599, #c58518); border: 2px solid #7d4e06; color: #2b1800; }
 
-    .gif-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-top: 6px; }
+    .gif-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-top: 4px; }
     .gif-chip {
       width: auto; margin: 0; padding: 6px 10px; font-size: 11px; border-radius: 999px;
       background: var(--glass); color: var(--accent); border: 1px solid rgba(240,207,149,.3);
       white-space: nowrap;
     }
-    .log { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+    .log { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
     .msg {
       background: rgba(10, 15, 30, 0.86); border: 1px solid rgba(240,207,149,.12);
       padding: 8px 10px; border-radius: 13px; font-size: 13px;
     }
     .msg small { color: var(--muted); display: block; margin-bottom: 3px; font-size: 11px; }
     .msg img, .msg video {
-      display: block; max-width: 100%; max-height: 200px; border-radius: 10px; margin-top: 6px;
-      object-fit: cover;
+      display: block; max-width: 100%; max-height: 200px; border-radius: 10px; margin-top: 6px; object-fit: cover;
     }
-    .shop { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .media-actions { margin-top: 4px; display: flex; gap: 6px; }
+    .mini-btn { width: auto; margin: 0; padding: 4px 8px; font-size: 10px; border-radius: 8px; }
+
+    /* 3D подарки */
+    .shop-3d { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; perspective: 800px; }
+    .gift-3d {
+      margin: 0; padding: 14px 10px; border-radius: 18px;
+      background: linear-gradient(160deg, rgba(44, 56, 98, 0.92), rgba(14, 19, 36, 0.96));
+      border: 1px solid rgba(240,207,149,.38); color: var(--text);
+      box-shadow: 0 12px 24px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.18);
+      transform-style: preserve-3d; transition: transform .22s ease, box-shadow .22s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .gift-3d:active { transform: rotateX(10deg) rotateY(-8deg) scale(.96); }
+    .gift-cube {
+      font-size: 32px; line-height: 1;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,.55));
+      animation: float3d 3.2s ease-in-out infinite;
+    }
+    .gift-3d:nth-child(2) .gift-cube { animation-delay: .4s; }
+    .gift-3d:nth-child(3) .gift-cube { animation-delay: .8s; }
+    .gift-3d:nth-child(4) .gift-cube { animation-delay: 1.2s; }
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0) rotateY(0deg); }
+      50% { transform: translateY(-4px) rotateY(16deg); }
+    }
+    .gift-price { font-size: 12px; color: var(--accent); font-weight: 800; }
+
     .danger { background: linear-gradient(135deg, #991b1b, #7f1d1d); color: #fee2e2; }
     .secondary { background: rgba(11,16,32,.9); color: var(--accent); border: 1px solid rgba(240,207,149,.35); }
     .hidden { display: none; }
@@ -138,7 +178,8 @@
         <div id="roleLabel" style="font-size:12px;color:var(--muted);"></div>
       </div>
       <div class="row">
-        <button class="pill" id="inviteBtn">Позвать играть</button>
+        <button class="pill secondary hidden" id="openAdminBtn">Админ</button>
+        <button class="pill" id="inviteBtn">Позвать</button>
       </div>
     </header>
 
@@ -148,18 +189,39 @@
       <div class="stat"><small>♟️ Партий</small><b id="gamesPlayed">0</b></div>
     </div>
 
-    <div class="tabs">
-      <button class="tab active" data-tab="game">Шашки</button>
-      <button class="tab" data-tab="chat">Чат</button>
-      <button class="tab" data-tab="shop">Магазин</button>
-      <button class="tab" data-tab="admin">Админ</button>
-    </div>
-
-    <section class="card" id="tab-game">
-      <div class="turn-bar">
-        <span id="turnStatus">Ход: белые</span>
-        <button class="pill secondary" id="modeBtn">Режим: свой цвет</button>
+    <!-- Отдельное меню -->
+    <section class="card" id="screen-menu">
+      <div class="screen-head">
+        <span class="screen-title">Меню</span>
+        <button class="pill danger" id="nigorKeldiBtn">Нигор келди</button>
       </div>
+      <div class="menu-grid">
+        <button class="menu-card" data-screen="game">
+          <span class="menu-icon">♟️</span>
+          <span style="flex:1;"><b>Играть</b><small>Шашки, мини-чат и счётчик серий</small></span>
+          <span>›</span>
+        </button>
+        <button class="menu-card" data-screen="chat">
+          <span class="menu-icon">💬</span>
+          <span style="flex:1;"><b>Чат</b><small>Сообщения, GIF и ваш список «Мои GIF»</small></span>
+          <span>›</span>
+        </button>
+        <button class="menu-card" data-screen="shop">
+          <span class="menu-icon">🎁</span>
+          <span style="flex:1;"><b>Магазин</b><small>3D-подарки за бриллианты</small></span>
+          <span>›</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Экран: Играть -->
+    <section class="card hidden" id="screen-game">
+      <div class="screen-head">
+        <button class="pill secondary back-btn">← Меню</button>
+        <span class="screen-title">Играть</span>
+        <button class="pill secondary" id="modeBtn">Свой цвет</button>
+      </div>
+      <div class="turn-bar"><span id="turnStatus">Ход: белые</span></div>
       <div class="board" id="board"></div>
       <div class="row" style="margin-top:8px;">
         <button class="pill" style="flex:1;" id="winBtn">Засчитать победу мне</button>
@@ -175,10 +237,12 @@
       </div>
     </section>
 
-    <section class="card hidden" id="tab-chat">
-      <div class="row" style="justify-content:space-between;margin-bottom:6px;">
-        <span style="font-weight:700;color:var(--accent);">Главный чат</span>
-        <button class="pill danger" id="nigorKeldiBtn">Нигор келди</button>
+    <!-- Экран: Чат -->
+    <section class="card hidden" id="screen-chat">
+      <div class="screen-head">
+        <button class="pill secondary back-btn">← Меню</button>
+        <span class="screen-title">Чат</span>
+        <button class="pill danger" id="nigorKeldiChatBtn">Нигор келди</button>
       </div>
 
       <div class="gif-bar" id="gifPresets">
@@ -187,28 +251,57 @@
         <button class="gif-chip" data-gif="https://media.giphy.com/media/26AHONQ79FdWTeAIy/giphy.gif">❤️ Обнимаю</button>
         <button class="gif-chip" data-gif="https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif">🤯 Вау</button>
       </div>
+      <div class="gif-bar hidden" id="savedGifBar"></div>
 
-      <div class="log" id="mainChatLog" style="max-height:250px;"></div>
+      <div class="log" id="mainChatLog"></div>
 
       <div class="row">
         <input id="mainChatInput" placeholder="Сообщение или ссылка на GIF..." style="margin:0;" />
-        <button class="pill secondary" id="gifUrlBtn" title="Отправить как GIF">GIF</button>
+        <button class="pill secondary" id="gifUrlBtn">GIF</button>
         <button class="pill" id="sendMainChat">➤</button>
       </div>
     </section>
 
-    <section class="card hidden" id="tab-shop">
-      <div class="shop">
-        <button class="giftBtn" data-title="🌹 Роза" data-price="10">🌹 Роза • 10 💎</button>
-        <button class="giftBtn" data-title="☕ Кофе" data-price="15">☕ Кофе • 15 💎</button>
-        <button class="giftBtn" data-title="🎬 Кино-вечер" data-price="25">🎬 Кино • 25 💎</button>
-        <button class="giftBtn" data-title="👑 Корона" data-price="50">👑 Корона • 50 💎</button>
+    <!-- Экран: Магазин 3D-подарков -->
+    <section class="card hidden" id="screen-shop">
+      <div class="screen-head">
+        <button class="pill secondary back-btn">← Меню</button>
+        <span class="screen-title">3D Магазин</span>
+        <span style="width:68px;"></span>
+      </div>
+      <div class="shop-3d">
+        <button class="gift-3d" data-title="🌹 3D Роза" data-price="10">
+          <span class="gift-cube">🌹</span>
+          <span>Роза</span>
+          <span class="gift-price">10 💎</span>
+        </button>
+        <button class="gift-3d" data-title="☕ 3D Кофе" data-price="15">
+          <span class="gift-cube">☕</span>
+          <span>Кофе</span>
+          <span class="gift-price">15 💎</span>
+        </button>
+        <button class="gift-3d" data-title="🎬 3D Кино" data-price="25">
+          <span class="gift-cube">🎬</span>
+          <span>Кино-вечер</span>
+          <span class="gift-price">25 💎</span>
+        </button>
+        <button class="gift-3d" data-title="👑 3D Корона" data-price="50">
+          <span class="gift-cube">👑</span>
+          <span>Корона</span>
+          <span class="gift-price">50 💎</span>
+        </button>
       </div>
       <div id="shopMsg" style="font-size:13px;color:var(--emerald);margin-top:8px;"></div>
       <div class="log" id="giftLog" style="margin-top:8px;"></div>
     </section>
 
-    <section class="card hidden" id="tab-admin">
+    <!-- Экран: Админ -->
+    <section class="card hidden" id="screen-admin">
+      <div class="screen-head">
+        <button class="pill secondary back-btn">← Меню</button>
+        <span class="screen-title">Админ</span>
+        <span style="width:68px;"></span>
+      </div>
       <div id="adminBox">
         <div style="font-weight:700;color:var(--accent);">Выдача бриллиантов</div>
         <select id="targetUser">
@@ -238,6 +331,15 @@
 
     function myColor() { return userId === OWNER_ID ? 'w' : 'b'; }
 
+    function openScreen(name) {
+      ['menu', 'game', 'chat', 'shop', 'admin'].forEach(s => {
+        document.getElementById(`screen-${s}`).classList.toggle('hidden', s !== name);
+      });
+    }
+    document.querySelectorAll('.menu-card').forEach(b => b.onclick = () => openScreen(b.dataset.screen));
+    document.querySelectorAll('.back-btn').forEach(b => b.onclick = () => openScreen('menu'));
+    document.getElementById('openAdminBtn').onclick = () => openScreen('admin');
+
     function closeBotCompletely() {
       document.getElementById('app').style.display = 'none';
       document.getElementById('lock').style.display = 'block';
@@ -245,6 +347,7 @@
       if (tg?.close) tg.close();
     }
     document.getElementById('nigorKeldiBtn').onclick = closeBotCompletely;
+    document.getElementById('nigorKeldiChatBtn').onclick = closeBotCompletely;
 
     document.getElementById('loginBtn').onclick = async () => {
       const pin = document.getElementById('pin').value.trim();
@@ -261,32 +364,41 @@
       myRole = data.role;
       document.getElementById('lock').style.display = 'none';
       document.getElementById('app').style.display = 'flex';
+      openScreen('menu');
       const roleText = myRole === 'admin' ? 'Админ' : 'Игрок';
       const colorText = myColor() === 'w' ? 'белые' : 'жёлтые';
       document.getElementById('roleLabel').textContent = `${userName} • ${roleText} • ${colorText}`;
-      document.getElementById('adminBox').classList.toggle('hidden', myRole !== 'admin');
-      document.getElementById('noAdmin').classList.toggle('hidden', myRole === 'admin');
+      const isAdmin = myRole === 'admin';
+      document.getElementById('openAdminBtn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('adminBox').classList.toggle('hidden', !isAdmin);
+      document.getElementById('noAdmin').classList.toggle('hidden', isAdmin);
+      renderSavedGifs();
       sync();
       setInterval(sync, 2500);
     };
 
-    document.querySelectorAll('.tab').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        ['game', 'chat', 'shop', 'admin'].forEach(t => {
-          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== btn.dataset.tab);
-        });
-      };
-    });
-
     function isSafeMediaUrl(url) {
-      try {
-        const u = new URL(url);
-        return u.protocol === 'https:';
-      } catch {
-        return false;
-      }
+      try { return new URL(url).protocol === 'https:'; } catch { return false; }
+    }
+
+    function getSavedGifs() {
+      try { return JSON.parse(localStorage.getItem('nihola_saved_gifs') || '[]'); } catch { return []; }
+    }
+    function saveGif(url) {
+      if (!isSafeMediaUrl(url)) return;
+      const list = Array.from(new Set([url, ...getSavedGifs()])).slice(0, 12);
+      localStorage.setItem('nihola_saved_gifs', JSON.stringify(list));
+      renderSavedGifs();
+    }
+    function renderSavedGifs() {
+      const bar = document.getElementById('savedGifBar');
+      const list = getSavedGifs();
+      if (!list.length) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      bar.innerHTML = list.map((u, i) => `<button class="gif-chip" data-saved="${escapeHtml(u)}">⭐ GIF ${i + 1}</button>`).join('');
+      bar.querySelectorAll('[data-saved]').forEach(btn => {
+        btn.onclick = () => sendChat('main', 'mainChatInput', btn.dataset.saved);
+      });
     }
 
     async function sendChat(channel, inputId, forceGifUrl = '') {
@@ -300,19 +412,12 @@
         if (!isSafeMediaUrl(raw)) return;
         const isVideo = /\.(mp4|webm)(\?|$)/i.test(raw);
         payload = {
-          userId,
-          sender: userName,
-          text: isVideo ? '[GIF-видео]' : '[GIF]',
-          channel,
-          mediaType: isVideo ? 'video' : 'gif',
-          mediaUrl: raw
+          userId, sender: userName, text: raw, channel,
+          mediaType: isVideo ? 'video' : 'gif', mediaUrl: raw
         };
       }
-
       await fetch(`${API_URL}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
       });
       sync();
     }
@@ -321,21 +426,17 @@
     document.getElementById('sendGameChat').onclick = () => sendChat('game', 'gameChatInput');
     document.getElementById('gifUrlBtn').onclick = () => {
       const url = document.getElementById('mainChatInput').value.trim();
-      if (!isSafeMediaUrl(url)) {
-        tg?.showAlert?.('Вставьте прямую https-ссылку на GIF');
-        return;
-      }
+      if (!isSafeMediaUrl(url)) { tg?.showAlert?.('Вставьте https-ссылку на GIF'); return; }
       sendChat('main', 'mainChatInput', url);
     };
-    document.querySelectorAll('.gif-chip').forEach(chip => {
+    document.querySelectorAll('#gifPresets .gif-chip').forEach(chip => {
       chip.onclick = () => sendChat('main', 'mainChatInput', chip.dataset.gif);
     });
 
-    document.querySelectorAll('.giftBtn').forEach(btn => {
+    document.querySelectorAll('.gift-3d').forEach(btn => {
       btn.onclick = async () => {
         const res = await fetch(`${API_URL}/api/gift`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ userId, giftTitle: btn.dataset.title, price: Number(btn.dataset.price) })
         });
         const data = await res.json();
@@ -348,8 +449,7 @@
       const targetUserId = Number(document.getElementById('targetUser').value);
       const amount = Number(document.getElementById('diamondAmount').value);
       const res = await fetch(`${API_URL}/api/admin/diamonds`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ adminId: userId, targetUserId, amount })
       });
       const data = await res.json();
@@ -359,8 +459,7 @@
 
     document.getElementById('winBtn').onclick = async () => {
       await fetch(`${API_URL}/api/streak/win`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId, winnerId: userId })
       });
       sync();
@@ -368,8 +467,7 @@
 
     document.getElementById('inviteBtn').onclick = async () => {
       const res = await fetch(`${API_URL}/api/invite`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId, name: userName })
       });
       const data = await res.json();
@@ -390,13 +488,17 @@
       document.getElementById('gamesPlayed').textContent = data.streaks?.gamesPlayed ?? 0;
 
       const renderMsgs = (list) => list.map(m => {
+        const url = m.mediaUrl || (/^https:\/\//i.test(m.text || '') ? m.text.trim() : '');
         let media = '';
-        if (m.mediaUrl && isSafeMediaUrl(m.mediaUrl)) {
+        let saveBtn = '';
+        if (url && isSafeMediaUrl(url)) {
           media = m.mediaType === 'video'
-            ? `<video src="${escapeHtml(m.mediaUrl)}" autoplay loop muted playsinline></video>`
-            : `<img src="${escapeHtml(m.mediaUrl)}" alt="GIF" loading="lazy" />`;
+            ? `<video src="${escapeHtml(url)}" autoplay loop muted playsinline></video>`
+            : `<img src="${escapeHtml(url)}" alt="GIF" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{textContent:'GIF не загрузился: ${escapeHtml(url)}'}))" />`;
+          saveBtn = `<div class="media-actions"><button class="mini-btn secondary" onclick="saveGif('${escapeHtml(url)}')">⭐ В Мои GIF</button></div>`;
         }
-        return `<div class="msg"><small>${escapeHtml(m.sender)} • ${escapeHtml(m.time || '')}</small>${escapeHtml(m.text || '')}${media}</div>`;
+        const caption = url && m.text === url ? '' : escapeHtml(m.text || '');
+        return `<div class="msg"><small>${escapeHtml(m.sender)} • ${escapeHtml(m.time || '')}</small>${caption}${media}${saveBtn}</div>`;
       }).join('');
 
       document.getElementById('mainChatLog').innerHTML = renderMsgs((data.messages || []).filter(m => m.channel !== 'game'));
@@ -413,10 +515,7 @@
       );
       sel = null; turn = 'w'; renderBoard();
     }
-    function canControlColor(color) {
-      if (freeSeatMode) return true;
-      return turn === myColor() && color === myColor();
-    }
+    function canControlColor(color) { return freeSeatMode ? true : (turn === myColor() && color === myColor()); }
     function renderBoard() {
       const el = document.getElementById('board');
       el.innerHTML = '';
@@ -436,12 +535,7 @@
           cell.appendChild(piece);
         }
         cell.onclick = () => {
-          if (!sel) {
-            if (board[r][c] && board[r][c][0] === turn && canControlColor(turn)) {
-              sel = [r, c]; renderBoard();
-            }
-            return;
-          }
+          if (!sel) { if (board[r][c] && board[r][c][0] === turn && canControlColor(turn)) { sel = [r, c]; renderBoard(); } return; }
           const [sr, sc] = sel;
           const piece = board[sr][sc];
           const isKing = piece?.endsWith('k');
@@ -469,7 +563,7 @@
     }
     document.getElementById('modeBtn').onclick = () => {
       freeSeatMode = !freeSeatMode;
-      document.getElementById('modeBtn').textContent = freeSeatMode ? 'Режим: 2 игрока' : 'Режим: свой цвет';
+      document.getElementById('modeBtn').textContent = freeSeatMode ? '2 игрока' : 'Свой цвет';
       sel = null; renderBoard();
     };
     document.getElementById('resetBtn').onclick = initBoard;
