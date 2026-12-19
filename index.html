@@ -8,7 +8,7 @@
     :root {
       --bg1: #0b1122;
       --bg2: #1c132c;
-      --card: rgba(20, 27, 50, 0.93);
+      --card: rgba(20, 27, 50, 0.94);
       --glass: rgba(255, 255, 255, 0.06);
       --accent: #f0cf95;
       --accent-2: #c6924b;
@@ -32,7 +32,6 @@
       max-width: 370px; margin: 11vh auto; padding: 22px; border-radius: 26px;
       background: var(--card); border: 1px solid rgba(240,207,149,.38);
       box-shadow: 0 22px 55px rgba(0,0,0,.5); text-align: center;
-      backdrop-filter: blur(12px);
     }
     .xmas-banner {
       padding: 14px 12px; margin-bottom: 14px; border-radius: 18px;
@@ -64,7 +63,6 @@
     header, .card {
       background: var(--card); border: 1px solid rgba(240,207,149,.24);
       border-radius: 20px; padding: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.28);
-      backdrop-filter: blur(10px);
     }
     header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .row { display: flex; gap: 8px; align-items: center; }
@@ -293,28 +291,39 @@
   <script>
     const API_URL = 'https://nihola-server.onrender.com';
     const OWNER_ID = 787565751;
-    const tg = window.Telegram?.WebApp;
-    tg?.ready();
+    const PARTNER_ID = 8549740949;
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg && tg.ready) tg.ready();
 
-    const tgId = tg?.initDataUnsafe?.user?.id;
+    const tgId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : null;
     const userId = Number(tgId || localStorage.getItem('nihola_uid') || OWNER_ID);
-    const rawName = tg?.initDataUnsafe?.user?.first_name;
+    const rawName = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : '';
     const userName = rawName && rawName !== 'Админ' ? rawName : (userId === OWNER_ID ? 'Владелец' : 'Нихола');
-    let myRole = 'partner';
+
+    let myRole = userId === OWNER_ID ? 'admin' : 'partner';
     let freeSeatMode = false;
+    let offlineMode = false;
     let clearedAt = 0;
 
+    let localState = {
+      messages: [],
+      gifts: [],
+      diamonds: { [String(OWNER_ID)]: 0, [String(PARTNER_ID)]: 0 },
+      streaks: { [String(OWNER_ID)]: 0, [String(PARTNER_ID)]: 0, gamesPlayed: 0 }
+    };
+
     function myColor() { return userId === OWNER_ID ? 'w' : 'b'; }
+    function nowTime() { return new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); }
 
     function openScreen(name) {
       ['menu', 'game', 'chat', 'shop', 'admin'].forEach(s => {
-        document.getElementById(`screen-${s}`).classList.toggle('hidden', s !== name);
+        document.getElementById('screen-' + s).classList.toggle('hidden', s !== name);
       });
       document.getElementById('app').classList.toggle('chat-fullscreen', name === 'chat');
-      if (name === 'chat') tg?.expand?.();
+      if (name === 'chat' && tg && tg.expand) tg.expand();
     }
-    document.querySelectorAll('.menu-card').forEach(b => b.onclick = () => openScreen(b.dataset.screen));
-    document.querySelectorAll('.back-btn').forEach(b => b.onclick = () => openScreen('menu'));
+    document.querySelectorAll('.menu-card').forEach(b => { b.onclick = () => openScreen(b.dataset.screen); });
+    document.querySelectorAll('.back-btn').forEach(b => { b.onclick = () => openScreen('menu'); });
     document.getElementById('openAdminBtn').onclick = () => openScreen('admin');
 
     function closeBotCompletely() {
@@ -322,89 +331,83 @@
       document.getElementById('app').style.display = 'none';
       document.getElementById('lock').style.display = 'block';
       document.getElementById('pin').value = '';
-      if (tg?.close) tg.close();
+      if (tg && tg.close) tg.close();
     }
-    document.querySelectorAll('.nigor-btn').forEach(btn => btn.onclick = closeBotCompletely);
+    document.querySelectorAll('.nigor-btn').forEach(btn => { btn.onclick = closeBotCompletely; });
+
+    function enterApp(role, isOffline) {
+      myRole = role || (userId === OWNER_ID ? 'admin' : 'partner');
+      offlineMode = Boolean(isOffline);
+      document.getElementById('lock').style.display = 'none';
+      document.getElementById('app').style.display = 'flex';
+      openScreen('menu');
+
+      const roleText = myRole === 'admin' ? 'Админ' : 'Игрок';
+      const colorText = myColor() === 'w' ? 'белые' : 'жёлтые';
+      document.getElementById('roleLabel').textContent =
+        `${userName} • ${roleText} • ${colorText}${offlineMode ? ' • локально' : ''}`;
+
+      const isAdmin = myRole === 'admin';
+      document.getElementById('openAdminBtn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('adminBox').classList.toggle('hidden', !isAdmin);
+      document.getElementById('noAdmin').classList.toggle('hidden', isAdmin);
+      renderSavedGifs();
+      sync();
+      setInterval(sync, 2500);
+    }
 
     document.getElementById('loginBtn').onclick = async () => {
       const errEl = document.getElementById('lockErr');
       const pin = document.getElementById('pin').value.trim();
       errEl.textContent = 'Проверка...';
 
+      if (pin !== '2027') {
+        errEl.textContent = 'Неверный PIN-код';
+        return;
+      }
+
       try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 5000);
         const res = await fetch(`${API_URL}/api/auth`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userId, name: userName, pin })
+          body: JSON.stringify({ userId, name: userName, pin }),
+          signal: ctrl.signal
         });
+        clearTimeout(timer);
         const raw = await res.text();
         let data = {};
         try { data = raw ? JSON.parse(raw) : {}; } catch {}
 
-        if (!res.ok) {
-          errEl.textContent = data.error || `Ошибка сервера (${res.status})`;
-          return;
+        if (res.ok) {
+          enterApp(data.role, false);
+        } else if (res.status === 401 || res.status === 403) {
+          errEl.textContent = data.error || 'Доступ запрещён';
+        } else {
+          enterApp(userId === OWNER_ID ? 'admin' : 'partner', true);
         }
-        myRole = data.role || 'partner';
-        document.getElementById('lock').style.display = 'none';
-        document.getElementById('app').style.display = 'flex';
-        openScreen('menu');
-
-        const roleText = myRole === 'admin' ? 'Админ' : 'Игрок';
-        const colorText = myColor() === 'w' ? 'белые' : 'жёлтые';
-        document.getElementById('roleLabel').textContent = `${userName} • ${roleText} • ${colorText}`;
-        const isAdmin = myRole === 'admin';
-        document.getElementById('openAdminBtn').classList.toggle('hidden', !isAdmin);
-        document.getElementById('adminBox').classList.toggle('hidden', !isAdmin);
-        document.getElementById('noAdmin').classList.toggle('hidden', isAdmin);
-        renderSavedGifs();
-        await sync();
-        setInterval(sync, 2500);
       } catch {
-        errEl.textContent = 'Сервер не отвечает. Повторите через пару секунд.';
+        enterApp(userId === OWNER_ID ? 'admin' : 'partner', true);
       }
     };
 
     document.getElementById('clearBothChatsBtn').onclick = async () => {
       if (!confirm('Удалить оба чата (главный и игровой) навсегда?')) return;
-      const now = Date.now();
-      try {
-        const res = await fetch(`${API_URL}/api/chat/clear`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userId, channel: 'all', permanent: true })
-        });
-        if (res.ok) {
-          clearedAt = 0;
-          document.getElementById('mainChatLog').innerHTML = '';
-          document.getElementById('gameChatLog').innerHTML = '';
-          await sync();
-        } else {
-          clearedAt = now;
-          tg?.showAlert?.('Сервер не поддержал очистку — скрыто локально');
-        }
-      } catch {
-        clearedAt = now;
-        tg?.showAlert?.('Нет связи с сервером — скрыто локально');
+      localState.messages = [];
+      clearedAt = Date.now();
+      renderChats(localState.messages);
+      if (!offlineMode) {
+        try {
+          const res = await fetch(`${API_URL}/api/chat/clear`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId, channel: 'all', permanent: true })
+          });
+          if (res.ok) clearedAt = 0;
+        } catch {}
       }
     };
 
     function isSafeMediaUrl(url) {
-      try { return new URL(url).protocol === 'https:'; } catch { return false; }
-    }
-    function getSavedGifs() {
-      try { return JSON.parse(localStorage.getItem('nihola_saved_gifs') || '[]'); } catch { return []; }
-    }
-    function saveGif(url) {
-      if (!isSafeMediaUrl(url)) return;
-      const list = Array.from(new Set([url, ...getSavedGifs()])).slice(0, 12);
-      localStorage.setItem('nihola_saved_gifs', JSON.stringify(list));
-      renderSavedGifs();
-    }
-    function renderSavedGifs() {
-      const bar = document.getElementById('savedGifBar');
-      const list = getSavedGifs();
-      if (!list.length) { bar.classList.add('hidden'); return; }
-      bar.classList.remove('hidden');
-      bar.innerHTML = list.map((u, i) => `<button class="gif-chip" data-saved="${escapeHtml(u)}">⭐ GIF ${i + 1}</button>`).join('');
-      bar.querySelect
+      try { return new URL(
