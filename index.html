@@ -28,22 +28,6 @@
       min-height: 100dvh;
     }
 
-    .lock {
-      max-width: 370px; margin: 11vh auto; padding: 22px; border-radius: 26px;
-      background: var(--card); border: 1px solid rgba(240,207,149,.38);
-      box-shadow: 0 22px 55px rgba(0,0,0,.5); text-align: center;
-    }
-    .xmas-banner {
-      padding: 14px 12px; margin-bottom: 14px; border-radius: 18px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255,255,255,.16), transparent 45%),
-        linear-gradient(135deg, #1b3a34, #281b3d 65%, #4a1d28);
-      border: 1px solid rgba(240,207,149,.35);
-    }
-    .garland { display: flex; justify-content: space-around; font-size: 13px; letter-spacing: 2px; margin-bottom: 6px; }
-    .xmas-title { margin: 0; font-size: 18px; font-weight: 800; color: var(--accent); }
-    .xmas-sub { margin: 4px 0 0; font-size: 12px; color: #e2e8f0; opacity: .9; }
-
     input, select, button {
       width: 100%; padding: 11px 12px; border-radius: 13px; font-size: 14px; margin-top: 8px;
     }
@@ -59,50 +43,57 @@
     }
     button:active { transform: scale(.97); filter: brightness(.95); }
 
-    .app { display: none; max-width: 500px; margin: 0 auto; padding: 12px; gap: 10px; flex-direction: column; min-height: 100dvh; }
-    header, .card {
+    .app {
+      display: flex; max-width: 500px; margin: 0 auto; padding: 12px;
+      gap: 10px; flex-direction: column; min-height: 100dvh;
+    }
+    .card {
       background: var(--card); border: 1px solid rgba(240,207,149,.24);
       border-radius: 20px; padding: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.28);
     }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .row { display: flex; gap: 8px; align-items: center; }
     .pill { width: auto; margin: 0; padding: 8px 11px; font-size: 12px; border-radius: 12px; white-space: nowrap; }
 
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat {
-      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(10,15,30,.85));
-      border: 1px solid rgba(240,207,149,.16); border-radius: 15px; padding: 9px; text-align: center;
+    /* Главное меню: 2 пункта */
+    .home-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .home-btn {
+      margin: 0; padding: 16px 12px; border-radius: 18px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      background: linear-gradient(145deg, rgba(35, 47, 84, 0.92), rgba(15, 20, 38, 0.96));
+      border: 1px solid rgba(240,207,149,.34); color: var(--text);
     }
-    .stat small { color: var(--muted); font-size: 11px; }
-    .stat b { display: block; color: var(--accent); font-size: 16px; margin-top: 2px; }
+    .home-btn.active {
+      background: linear-gradient(135deg, #f7dfaf, var(--accent-2)); color: #141726;
+      border-color: transparent;
+    }
+    .home-btn span { font-size: 24px; line-height: 1; }
+    .home-btn b { font-size: 14px; }
 
-    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .menu-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 16px; border-radius: 20px; text-align: left; margin: 0;
-      background: linear-gradient(145deg, rgba(35, 47, 84, 0.9), rgba(15, 20, 38, 0.95));
-      border: 1px solid rgba(240,207,149,.32); color: var(--text);
-      box-shadow: 0 14px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+    /* Новогодний баннер внутри блокировки Сообщений */
+    .xmas-banner {
+      padding: 14px 12px; margin-bottom: 12px; border-radius: 18px; text-align: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.16), transparent 45%),
+        linear-gradient(135deg, #1b3a34, #281b3d 65%, #4a1d28);
+      border: 1px solid rgba(240,207,149,.35);
     }
-    .menu-icon {
-      width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-size: 24px;
-      background: linear-gradient(135deg, rgba(247,223,175,.25), rgba(198,146,75,.12));
-      border: 1px solid rgba(240,207,149,.35); flex-shrink: 0;
-    }
-    .menu-card b { display: block; font-size: 16px; color: var(--accent); }
-    .menu-card small { color: var(--muted); font-size: 12px; }
+    .garland { display: flex; justify-content: space-around; font-size: 13px; letter-spacing: 2px; margin-bottom: 6px; }
+    .xmas-title { margin: 0; font-size: 18px; font-weight: 800; color: var(--accent); }
+    .xmas-sub { margin: 4px 0 0; font-size: 12px; color: #e2e8f0; opacity: .9; }
 
     .screen-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
     .screen-title { font-weight: 800; color: var(--accent); font-size: 15px; }
 
+    /* Полноэкранный режим сообщений */
     .app.chat-fullscreen { max-width: 100%; padding: 0; gap: 0; height: 100dvh; }
-    .app.chat-fullscreen > header,
-    .app.chat-fullscreen > .stats { display: none; }
+    .app.chat-fullscreen > #homeMenuCard { display: none; }
     .app.chat-fullscreen #screen-chat {
       display: flex; flex-direction: column; height: 100dvh; border-radius: 0; border: 0; padding: 12px;
     }
+    .app.chat-fullscreen #chatBody { display: flex; flex-direction: column; flex: 1; min-height: 0; }
     .app.chat-fullscreen #mainChatLog { flex: 1; max-height: none; min-height: 0; }
 
+    /* Доска шашек */
     .turn-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 8px; gap: 8px; }
     .board {
       display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr));
@@ -120,6 +111,7 @@
     .piece.w { background: radial-gradient(circle at 32% 28%, #ffffff, #cdd6e8); border: 2px solid #8f9bb5; color: #1b2438; }
     .piece.b { background: radial-gradient(circle at 32% 28%, #ffe599, #c58518); border: 2px solid #7d4e06; color: #2b1800; }
 
+    /* GIF и чат */
     .gif-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-top: 4px; flex-shrink: 0; }
     .gif-chip {
       width: auto; margin: 0; padding: 6px 10px; font-size: 11px; border-radius: 999px;
@@ -135,82 +127,32 @@
     .media-actions { margin-top: 4px; display: flex; gap: 6px; }
     .mini-btn { width: auto; margin: 0; padding: 4px 8px; font-size: 10px; border-radius: 8px; }
 
-    .shop-3d { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; perspective: 800px; }
-    .gift-3d {
-      margin: 0; padding: 14px 10px; border-radius: 18px;
-      background: linear-gradient(160deg, rgba(44, 56, 98, 0.92), rgba(14, 19, 36, 0.96));
-      border: 1px solid rgba(240,207,149,.38); color: var(--text);
-      box-shadow: 0 12px 24px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.18);
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-    }
-    .gift-cube { font-size: 32px; line-height: 1; animation: float3d 3.2s ease-in-out infinite; }
-    .gift-price { font-size: 12px; color: var(--accent); font-weight: 800; }
-    @keyframes float3d { 0%,100% { transform: translateY(0) rotateY(0deg); } 50% { transform: translateY(-4px) rotateY(16deg); } }
-
     .danger { background: linear-gradient(135deg, #991b1b, #7f1d1d); color: #fee2e2; }
     .secondary { background: rgba(11,16,32,.9); color: var(--accent); border: 1px solid rgba(240,207,149,.35); }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="lock" id="lock">
-    <div class="xmas-banner">
-      <div class="garland">❄️ ✨ 🎄 ✨ ❄️</div>
-      <h2 class="xmas-title">С Новым годом</h2>
-      <p class="xmas-sub">Зимний выпуск • 2027</p>
-    </div>
-    <input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" autocorrect="off" placeholder="PIN-код" />
-    <button id="loginBtn">Войти</button>
-    <div id="lockErr" style="color:#fca5a5;font-size:13px;margin-top:8px;"></div>
-  </div>
-
   <div class="app" id="app">
-    <header>
-      <div>
-        <div style="font-weight:800;color:var(--accent);">Зимний выпуск ✦</div>
-        <div id="roleLabel" style="font-size:12px;color:var(--muted);"></div>
-      </div>
-      <div class="row">
-        <button class="pill secondary hidden" id="openAdminBtn">Админ</button>
-        <button class="pill" id="inviteBtn">Позвать</button>
-      </div>
-    </header>
-
-    <div class="stats">
-      <div class="stat"><small>💎 Бриллианты</small><b id="myDiamonds">0</b></div>
-      <div class="stat"><small>🔥 Серия</small><b id="myStreak">0</b></div>
-      <div class="stat"><small>♟️ Партий</small><b id="gamesPlayed">0</b></div>
-    </div>
-
-    <section class="card" id="screen-menu">
-      <div class="screen-head">
-        <span class="screen-title">Меню</span>
-        <button class="pill danger nigor-btn">Нигор келди</button>
-      </div>
-      <div class="menu-grid">
-        <button class="menu-card" data-screen="game">
-          <span class="menu-icon">♟️</span>
-          <span style="flex:1;"><b>Играть</b><small>Шашки, мини-чат и счётчик серий</small></span>
-          <span>›</span>
+    <!-- Главное меню: только 2 кнопки -->
+    <section class="card" id="homeMenuCard">
+      <div class="home-menu">
+        <button class="home-btn active" id="navGameBtn">
+          <span>♟️</span>
+          <b>Играть в шашки</b>
         </button>
-        <button class="menu-card" data-screen="chat">
-          <span class="menu-icon">💬</span>
-          <span style="flex:1;"><b>Чат</b><small>Полноэкранный чат, GIF и очистка</small></span>
-          <span>›</span>
-        </button>
-        <button class="menu-card" data-screen="shop">
-          <span class="menu-icon">🎁</span>
-          <span style="flex:1;"><b>Магазин</b><small>3D-подарки за бриллианты</small></span>
-          <span>›</span>
+        <button class="home-btn" id="navChatBtn">
+          <span>💬</span>
+          <b>Сообщения</b>
         </button>
       </div>
     </section>
 
-    <section class="card hidden" id="screen-game">
+    <!-- 1. Играть в шашки (открыто сразу, без кнопки "Нигор келди") -->
+    <section class="card" id="screen-game">
       <div class="screen-head">
-        <button class="pill secondary back-btn">← Меню</button>
+        <span class="screen-title">Играть в шашки</span>
         <button class="pill secondary" id="modeBtn">Свой цвет</button>
-        <button class="pill danger nigor-btn">Нигор келди</button>
       </div>
       <div class="turn-bar"><span id="turnStatus">Ход: белые</span></div>
       <div class="board" id="board"></div>
@@ -228,63 +170,44 @@
       </div>
     </section>
 
+    <!-- 2. Сообщения (заблокированы кодом 2027, во весь экран после входа) -->
     <section class="card hidden" id="screen-chat">
-      <div class="screen-head">
-        <button class="pill secondary back-btn">← Меню</button>
-        <button class="pill secondary" id="clearBothChatsBtn">Очистить оба</button>
-        <button class="pill danger nigor-btn">Нигор келди</button>
+      <div id="chatLockBox">
+        <div class="xmas-banner">
+          <div class="garland">❄️ ✨ 🎄 ✨ ❄️</div>
+          <h2 class="xmas-title">С Новым годом</h2>
+          <p class="xmas-sub">Зимний выпуск • 2027</p>
+        </div>
+        <div style="text-align:center;color:var(--muted);font-size:13px;">Раздел «Сообщения» заблокирован</div>
+        <input id="chatPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" autocorrect="off" placeholder="Введите код" />
+        <button id="unlockChatBtn">Открыть сообщения</button>
+        <button class="secondary" id="backToGameFromLockBtn">Назад к шашкам</button>
+        <div id="chatLockErr" style="color:#fca5a5;font-size:13px;margin-top:8px;text-align:center;"></div>
       </div>
 
-      <div class="gif-bar" id="gifPresets">
-        <button class="gif-chip" data-gif="https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif">👍 Класс</button>
-        <button class="gif-chip" data-gif="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">🎉 Ура</button>
-        <button class="gif-chip" data-gif="https://media.giphy.com/media/26AHONQ79FdWTeAIy/giphy.gif">❤️ Обнимаю</button>
-        <button class="gif-chip" data-gif="https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif">🤯 Вау</button>
-      </div>
-      <div class="gif-bar hidden" id="savedGifBar"></div>
+      <div id="chatBody" class="hidden">
+        <div class="screen-head">
+          <button class="pill secondary" id="backToGameBtn">← Шашки</button>
+          <button class="pill secondary" id="clearBothChatsBtn">Очистить оба</button>
+          <button class="pill danger" id="nigorKeldiBtn">Нигор келди</button>
+        </div>
 
-      <div class="log" id="mainChatLog"></div>
+        <div class="gif-bar" id="gifPresets">
+          <button class="gif-chip" data-gif="https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif">👍 Класс</button>
+          <button class="gif-chip" data-gif="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">🎉 Ура</button>
+          <button class="gif-chip" data-gif="https://media.giphy.com/media/26AHONQ79FdWTeAIy/giphy.gif">❤️ Обнимаю</button>
+          <button class="gif-chip" data-gif="https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif">🤯 Вау</button>
+        </div>
+        <div class="gif-bar hidden" id="savedGifBar"></div>
 
-      <div class="row" style="margin-top:8px;flex-shrink:0;">
-        <input id="mainChatInput" placeholder="Сообщение или ссылка на GIF..." style="margin:0;" />
-        <button class="pill secondary" id="gifUrlBtn">GIF</button>
-        <button class="pill" id="sendMainChat">➤</button>
-      </div>
-    </section>
+        <div class="log" id="mainChatLog"></div>
 
-    <section class="card hidden" id="screen-shop">
-      <div class="screen-head">
-        <button class="pill secondary back-btn">← Меню</button>
-        <span class="screen-title">3D Магазин</span>
-        <button class="pill danger nigor-btn">Нигор келди</button>
+        <div class="row" style="margin-top:8px;flex-shrink:0;">
+          <input id="mainChatInput" placeholder="Сообщение или ссылка на GIF..." style="margin:0;" />
+          <button class="pill secondary" id="gifUrlBtn">GIF</button>
+          <button class="pill" id="sendMainChat">➤</button>
+        </div>
       </div>
-      <div class="shop-3d">
-        <button class="gift-3d" data-title="🌹 3D Роза" data-price="10"><span class="gift-cube">🌹</span><span>Роза</span><span class="gift-price">10 💎</span></button>
-        <button class="gift-3d" data-title="☕ 3D Кофе" data-price="15"><span class="gift-cube">☕</span><span>Кофе</span><span class="gift-price">15 💎</span></button>
-        <button class="gift-3d" data-title="🎬 3D Кино" data-price="25"><span class="gift-cube">🎬</span><span>Кино-вечер</span><span class="gift-price">25 💎</span></button>
-        <button class="gift-3d" data-title="👑 3D Корона" data-price="50"><span class="gift-cube">👑</span><span>Корона</span><span class="gift-price">50 💎</span></button>
-      </div>
-      <div id="shopMsg" style="font-size:13px;color:var(--emerald);margin-top:8px;"></div>
-      <div class="log" id="giftLog" style="margin-top:8px;"></div>
-    </section>
-
-    <section class="card hidden" id="screen-admin">
-      <div class="screen-head">
-        <button class="pill secondary back-btn">← Меню</button>
-        <span class="screen-title">Админ</span>
-        <button class="pill danger nigor-btn">Нигор келди</button>
-      </div>
-      <div id="adminBox">
-        <div style="font-weight:700;color:var(--accent);">Выдача бриллиантов</div>
-        <select id="targetUser">
-          <option value="787565751">Себе (787565751)</option>
-          <option value="8549740949">Нихоле (8549740949)</option>
-        </select>
-        <input id="diamondAmount" type="number" placeholder="Сколько добавить (например, 100)" />
-        <button id="giveDiamondsBtn">Начислить 💎</button>
-        <div id="adminMsg" style="font-size:13px;color:var(--emerald);margin-top:6px;"></div>
-      </div>
-      <div id="noAdmin" class="hidden" style="color:var(--muted);font-size:13px;">Раздел доступен только администратору.</div>
     </section>
   </div>
 
@@ -292,6 +215,8 @@
     const API_URL = 'https://nihola-server.onrender.com';
     const OWNER_ID = 787565751;
     const PARTNER_ID = 8549740949;
+    const CHAT_PIN = '2027';
+
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg && tg.ready) tg.ready();
 
@@ -300,71 +225,62 @@
     const rawName = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : '';
     const userName = rawName && rawName !== 'Админ' ? rawName : (userId === OWNER_ID ? 'Владелец' : 'Нихола');
 
-    let myRole = userId === OWNER_ID ? 'admin' : 'partner';
+    let chatUnlocked = false;
     let freeSeatMode = false;
     let offlineMode = false;
     let clearedAt = 0;
+    let syncTimer = null;
 
     let localState = {
       messages: [],
-      gifts: [],
-      diamonds: { [String(OWNER_ID)]: 0, [String(PARTNER_ID)]: 0 },
       streaks: { [String(OWNER_ID)]: 0, [String(PARTNER_ID)]: 0, gamesPlayed: 0 }
     };
 
     function myColor() { return userId === OWNER_ID ? 'w' : 'b'; }
     function nowTime() { return new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); }
 
-    function openScreen(name) {
-      ['menu', 'game', 'chat', 'shop', 'admin'].forEach(s => {
-        document.getElementById('screen-' + s).classList.toggle('hidden', s !== name);
-      });
-      document.getElementById('app').classList.toggle('chat-fullscreen', name === 'chat');
-      if (name === 'chat' && tg && tg.expand) tg.expand();
-    }
-    document.querySelectorAll('.menu-card').forEach(b => { b.onclick = () => openScreen(b.dataset.screen); });
-    document.querySelectorAll('.back-btn').forEach(b => { b.onclick = () => openScreen('menu'); });
-    document.getElementById('openAdminBtn').onclick = () => openScreen('admin');
-
-    function closeBotCompletely() {
+    function showGame() {
       document.getElementById('app').classList.remove('chat-fullscreen');
-      document.getElementById('app').style.display = 'none';
-      document.getElementById('lock').style.display = 'block';
-      document.getElementById('pin').value = '';
-      if (tg && tg.close) tg.close();
-    }
-    document.querySelectorAll('.nigor-btn').forEach(btn => { btn.onclick = closeBotCompletely; });
-
-    function enterApp(role, isOffline) {
-      myRole = role || (userId === OWNER_ID ? 'admin' : 'partner');
-      offlineMode = Boolean(isOffline);
-      document.getElementById('lock').style.display = 'none';
-      document.getElementById('app').style.display = 'flex';
-      openScreen('menu');
-
-      const roleText = myRole === 'admin' ? 'Админ' : 'Игрок';
-      const colorText = myColor() === 'w' ? 'белые' : 'жёлтые';
-      document.getElementById('roleLabel').textContent =
-        `${userName} • ${roleText} • ${colorText}${offlineMode ? ' • локально' : ''}`;
-
-      const isAdmin = myRole === 'admin';
-      document.getElementById('openAdminBtn').classList.toggle('hidden', !isAdmin);
-      document.getElementById('adminBox').classList.toggle('hidden', !isAdmin);
-      document.getElementById('noAdmin').classList.toggle('hidden', isAdmin);
-      renderSavedGifs();
-      sync();
-      setInterval(sync, 2500);
+      document.getElementById('screen-game').classList.remove('hidden');
+      document.getElementById('screen-chat').classList.add('hidden');
+      document.getElementById('navGameBtn').classList.add('active');
+      document.getElementById('navChatBtn').classList.remove('active');
     }
 
-    document.getElementById('loginBtn').onclick = async () => {
-      const errEl = document.getElementById('lockErr');
-      const pin = document.getElementById('pin').value.trim();
-      errEl.textContent = 'Проверка...';
+    function showChat() {
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-chat').classList.remove('hidden');
+      document.getElementById('navGameBtn').classList.remove('active');
+      document.getElementById('navChatBtn').classList.add('active');
 
-      if (pin !== '2027') {
-        errEl.textContent = 'Неверный PIN-код';
+      if (!chatUnlocked) {
+        document.getElementById('app').classList.remove('chat-fullscreen');
+        document.getElementById('chatLockBox').classList.remove('hidden');
+        document.getElementById('chatBody').classList.add('hidden');
+        document.getElementById('chatPin').focus();
+      } else {
+        document.getElementById('app').classList.add('chat-fullscreen');
+        document.getElementById('chatLockBox').classList.add('hidden');
+        document.getElementById('chatBody').classList.remove('hidden');
+        if (tg && tg.expand) tg.expand();
+        renderSavedGifs();
+        sync();
+      }
+    }
+
+    document.getElementById('navGameBtn').onclick = showGame;
+    document.getElementById('navChatBtn').onclick = showChat;
+    document.getElementById('backToGameBtn').onclick = showGame;
+    document.getElementById('backToGameFromLockBtn').onclick = showGame;
+
+    document.getElementById('unlockChatBtn').onclick = async () => {
+      const pin = document.getElementById('chatPin').value.trim();
+      const errEl = document.getElementById('chatLockErr');
+      if (pin !== CHAT_PIN) {
+        errEl.textContent = 'Неверный код';
         return;
       }
+      errEl.textContent = 'Проверка...';
 
       try {
         const ctrl = new AbortController();
@@ -376,20 +292,28 @@
           signal: ctrl.signal
         });
         clearTimeout(timer);
-        const raw = await res.text();
-        let data = {};
-        try { data = raw ? JSON.parse(raw) : {}; } catch {}
-
-        if (res.ok) {
-          enterApp(data.role, false);
-        } else if (res.status === 401 || res.status === 403) {
-          errEl.textContent = data.error || 'Доступ запрещён';
-        } else {
-          enterApp(userId === OWNER_ID ? 'admin' : 'partner', true);
+        if (res.status === 401 || res.status === 403) {
+          errEl.textContent = 'Доступ запрещён';
+          return;
         }
+        offlineMode = !res.ok;
       } catch {
-        enterApp(userId === OWNER_ID ? 'admin' : 'partner', true);
+        offlineMode = true;
       }
+
+      chatUnlocked = true;
+      document.getElementById('chatPin').value = '';
+      errEl.textContent = '';
+      showChat();
+      if (!syncTimer) syncTimer = setInterval(sync, 2500);
+    };
+
+    document.getElementById('nigorKeldiBtn').onclick = () => {
+      chatUnlocked = false;
+      document.getElementById('chatPin').value = '';
+      document.getElementById('mainChatInput').value = '';
+      showGame();
+      if (tg && tg.close) tg.close();
     };
 
     document.getElementById('clearBothChatsBtn').onclick = async () => {
@@ -410,4 +334,197 @@
     };
 
     function isSafeMediaUrl(url) {
-      try { return new URL(
+      try { return new URL(url).protocol === 'https:'; } catch { return false; }
+    }
+    function getSavedGifs() {
+      try { return JSON.parse(localStorage.getItem('nihola_saved_gifs') || '[]'); } catch { return []; }
+    }
+    function saveGif(url) {
+      if (!isSafeMediaUrl(url)) return;
+      const list = Array.from(new Set([url, ...getSavedGifs()])).slice(0, 12);
+      localStorage.setItem('nihola_saved_gifs', JSON.stringify(list));
+      renderSavedGifs();
+    }
+    function renderSavedGifs() {
+      const bar = document.getElementById('savedGifBar');
+      const list = getSavedGifs();
+      if (!list.length) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      bar.innerHTML = list.map((u, i) => `<button class="gif-chip" data-saved="${escapeHtml(u)}">⭐ GIF ${i + 1}</button>`).join('');
+      bar.querySelectorAll('[data-saved]').forEach(btn => {
+        btn.onclick = () => sendChat('main', 'mainChatInput', btn.dataset.saved);
+      });
+    }
+
+    async function sendChat(channel, inputId, forceGifUrl) {
+      const inp = document.getElementById(inputId);
+      const raw = (forceGifUrl || inp.value).trim();
+      if (!raw) return;
+      if (!forceGifUrl) inp.value = '';
+
+      const payload = {
+        id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 6),
+        userId, sender: userName, text: raw, channel, ts: Date.now(), time: nowTime()
+      };
+      if (forceGifUrl || (/^https?:\/\//i.test(raw) && /\.(gif|mp4|webm)(\?|$)/i.test(raw))) {
+        if (!isSafeMediaUrl(raw)) return;
+        payload.mediaType = /\.(mp4|webm)(\?|$)/i.test(raw) ? 'video' : 'gif';
+        payload.mediaUrl = raw;
+      }
+
+      localState.messages.push(payload);
+      clearedAt = 0;
+      renderChats(localState.messages);
+
+      if (!offlineMode) {
+        try {
+          await fetch(`${API_URL}/api/chat`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          await sync();
+        } catch {}
+      }
+    }
+
+    document.getElementById('sendMainChat').onclick = () => sendChat('main', 'mainChatInput');
+    document.getElementById('sendGameChat').onclick = () => sendChat('game', 'gameChatInput');
+    document.getElementById('gifUrlBtn').onclick = () => {
+      const url = document.getElementById('mainChatInput').value.trim();
+      if (!isSafeMediaUrl(url)) {
+        if (tg && tg.showAlert) tg.showAlert('Вставьте https-ссылку на GIF');
+        return;
+      }
+      sendChat('main', 'mainChatInput', url);
+    };
+    document.querySelectorAll('#gifPresets .gif-chip').forEach(chip => {
+      chip.onclick = () => sendChat('main', 'mainChatInput', chip.dataset.gif);
+    });
+
+    document.getElementById('winBtn').onclick = async () => {
+      const k = String(userId);
+      localState.streaks[k] = (localState.streaks[k] || 0) + 1;
+      localState.streaks.gamesPlayed = (localState.streaks.gamesPlayed || 0) + 1;
+      if (!offlineMode) {
+        try {
+          await fetch(`${API_URL}/api/streak/win`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId, winnerId: userId })
+          });
+          await sync();
+        } catch {}
+      }
+    };
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function renderChats(messages) {
+      const msgs = (messages || []).filter(m => (m.ts || 0) > clearedAt);
+      const renderMsgs = list => list.map(m => {
+        const url = m.mediaUrl || (/^https:\/\//i.test(m.text || '') ? m.text.trim() : '');
+        let media = '', saveBtn = '';
+        if (url && isSafeMediaUrl(url)) {
+          media = m.mediaType === 'video'
+            ? `<video src="${escapeHtml(url)}" autoplay loop muted playsinline></video>`
+            : `<img src="${escapeHtml(url)}" alt="GIF" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{textContent:'GIF не загрузился: ${escapeHtml(url)}'}))" />`;
+          saveBtn = `<div class="media-actions"><button class="mini-btn secondary" onclick="saveGif('${escapeHtml(url)}')">⭐ В Мои GIF</button></div>`;
+        }
+        const caption = url && m.text === url ? '' : escapeHtml(m.text || '');
+        return `<div class="msg"><small>${escapeHtml(m.sender)} • ${escapeHtml(m.time || '')}</small>${caption}${media}${saveBtn}</div>`;
+      }).join('');
+
+      document.getElementById('mainChatLog').innerHTML = renderMsgs(msgs.filter(m => m.channel !== 'game'));
+      document.getElementById('gameChatLog').innerHTML = renderMsgs(msgs.filter(m => m.channel === 'game'));
+    }
+
+    async function sync() {
+      if (offlineMode) { renderChats(localState.messages); return; }
+      try {
+        const res = await fetch(`${API_URL}/api/sync?userId=${userId}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        localState.messages = data.messages || [];
+        renderChats(localState.messages);
+      } catch {}
+    }
+
+    let board = [], sel = null, turn = 'w';
+    function initBoard() {
+      board = Array.from({ length: 8 }, (_, r) =>
+        Array.from({ length: 8 }, (_, c) => ((r + c) % 2 === 1 ? (r < 3 ? 'b' : r > 4 ? 'w' : '') : ''))
+      );
+      sel = null; turn = 'w'; renderBoard();
+    }
+    function canControlColor(color) { return freeSeatMode ? true : (turn === myColor() && color === myColor()); }
+    function renderBoard() {
+      const el = document.getElementById('board');
+      el.innerHTML = '';
+      const turnText = turn === 'w' ? 'белые' : 'жёлтые';
+      const lockHint = freeSeatMode ? ' (оба цвета)' : (turn === myColor() ? ' (ваш ход)' : ' (ждём соперника)');
+      document.getElementById('turnStatus').textContent = `Ход: ${turnText}${lockHint}`;
+
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+        const cell = document.createElement('div');
+        cell.className = `cell ${(r + c) % 2 === 1 ? 'dark' : 'light'}`;
+        if (sel && sel[0] === r && sel[1] === c) cell.classList.add('sel');
+        const p = board[r][c];
+        if (p) {
+          const piece = document.createElement('div');
+          piece.className = `piece ${p[0]}`;
+          if (p.endsWith('k')) piece.textContent = '♛';
+          cell.appendChild(piece);
+        }
+        cell.onclick = () => {
+          if (!sel) { if (board[r][c] && board[r][c][0] === turn && canControlColor(turn)) { sel = [r, c]; renderBoard(); } return; }
+          const [sr, sc] = sel;
+          const piece = board[sr][sc];
+          const isKing = piece && piece.endsWith('k');
+          const dr = r - sr, dc = Math.abs(c - sc);
+          const stepR = Math.sign(dr), stepC = Math.sign(c - sc);
+          if (piece && !board[r][c] && (r + c) % 2 === 1 && canControlColor(turn)) {
+            let moved = false;
+            if (!isKing) {
+              const forward = turn === 'w' ? -1 : 1;
+              if (dc === 1 && dr === forward) { board[r][c] = piece; board[sr][sc] = ''; moved = true; }
+              else if (dc === 2 && Math.abs(dr) === 2) {
+                const mr = (r + sr) / 2, mc = (c + sc) / 2;
+                if (board[mr][mc] && board[mr][mc][0] !== turn) { board[r][c] = piece; board[sr][sc] = ''; board[mr][mc] = ''; moved = true; }
+              }
+            } else if (dc > 0 && dc === Math.abs(dr)) {
+              let enemies = [], rr = sr + stepR, cc = sc + stepC;
+              while (rr !== r && cc !== c) {
+                const cp = board[rr][cc];
+                if (cp) { if (cp[0] === turn) { enemies = ['blocked']; break; } enemies.push([rr, cc]); }
+                rr += stepR; cc += stepC;
+              }
+              if (enemies.length === 0) { board[r][c] = piece; board[sr][sc] = ''; moved = true; }
+              else if (enemies.length === 1 && enemies[0] !== 'blocked') {
+                const [er, ec] = enemies[0];
+                board[r][c] = piece; board[sr][sc] = ''; board[er][ec] = ''; moved = true;
+              }
+            }
+            if (moved) {
+              if ((turn === 'w' && r === 0) || (turn === 'b' && r === 7)) board[r][c] = `${turn}k`;
+              turn = turn === 'w' ? 'b' : 'w';
+            }
+          }
+          sel = null; renderBoard();
+        };
+        el.appendChild(cell);
+      }
+    }
+    document.getElementById('modeBtn').onclick = () => {
+      freeSeatMode = !freeSeatMode;
+      document.getElementById('modeBtn').textContent = freeSeatMode ? '2 игрока' : 'Свой цвет';
+      sel = null; renderBoard();
+    };
+    document.getElementById('resetBtn').onclick = initBoard;
+    initBoard();
+    sync();
+    syncTimer = setInterval(sync, 2500);
+  </script>
+</body>
+</html>
