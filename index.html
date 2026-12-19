@@ -2,175 +2,394 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
   <title>Зимний выпуск</title>
   <style>
     :root {
-      --bg1: #0b1122;
-      --bg2: #1c132c;
-      --card: rgba(20, 27, 50, 0.94);
+      --bg1: #070b16;
+      --bg2: #171028;
+      --card: rgba(18, 25, 48, 0.92);
       --glass: rgba(255, 255, 255, 0.06);
-      --accent: #f0cf95;
-      --accent-2: #c6924b;
+      --accent: #f3d399;
+      --accent-2: #b97d32;
       --emerald: #34d399;
       --text: #f8f6f0;
       --muted: #b5b0ca;
+      --tg-top: 64px;
     }
-    * { box-sizing: border-box; }
-    body {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 18% 0%, rgba(240, 207, 149, 0.18), transparent 42%),
-        radial-gradient(circle at 85% 12%, rgba(99, 102, 241, 0.24), transparent 45%),
-        linear-gradient(165deg, var(--bg1), var(--bg2));
-      color: var(--text);
+      padding: 0;
       min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 5%, rgba(243, 211, 153, 0.2), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.24), transparent 46%),
+        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.1), transparent 52%),
+        linear-gradient(168deg, var(--bg1), var(--bg2));
+      overflow-x: hidden;
     }
-
-    input, select, button {
-      width: 100%; padding: 11px 12px; border-radius: 13px; font-size: 14px; margin-top: 8px;
-    }
-    input, select {
-      background: rgba(9, 14, 28, 0.92); color: var(--text);
-      border: 1px solid rgba(240,207,149,.28); outline: none;
-    }
-    input:focus, select:focus { border-color: var(--accent); }
-    button {
-      border: 0; font-weight: 700; cursor: pointer;
-      background: linear-gradient(135deg, #f7dfaf, var(--accent-2)); color: #141726;
-      transition: transform .15s ease, filter .15s ease;
-    }
-    button:active { transform: scale(.97); filter: brightness(.95); }
 
     .app {
-      display: flex; max-width: 500px; margin: 0 auto; padding: 12px;
-      gap: 10px; flex-direction: column; min-height: 100dvh;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 520px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top, 0px) + var(--tg-top)) 12px calc(env(safe-area-inset-bottom, 0px) + 18px);
     }
-    .card {
-      background: var(--card); border: 1px solid rgba(240,207,149,.24);
-      border-radius: 20px; padding: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.28);
-    }
-    .row { display: flex; gap: 8px; align-items: center; }
-    .pill { width: auto; margin: 0; padding: 8px 11px; font-size: 12px; border-radius: 12px; white-space: nowrap; }
 
-    /* Главное меню: 2 пункта */
-    .home-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(28, 39, 74, 0.94), rgba(12, 17, 34, 0.96));
+      border: 1px solid rgba(243, 211, 153, 0.28);
+      border-radius: 22px;
+      padding: 13px;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+    }
+
+    .row { display: flex; gap: 8px; align-items: center; }
+    .pill {
+      width: auto;
+      margin: 0;
+      padding: 9px 12px;
+      font-size: 12px;
+      border-radius: 13px;
+      white-space: nowrap;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      font-size: 14px;
+      margin-top: 8px;
+      border: 0;
+      outline: none;
+    }
+    input {
+      background: rgba(8, 12, 24, 0.92);
+      color: var(--text);
+      border: 1px solid rgba(243, 211, 153, 0.3);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    input:focus { border-color: var(--accent); }
+
+    button {
+      font-weight: 800;
+      cursor: pointer;
+      color: #151826;
+      background: linear-gradient(145deg, #fbe5b8, var(--accent) 48%, var(--accent-2));
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transform: translateY(0);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    button:active {
+      transform: translateY(2px) scale(0.98);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      filter: brightness(0.96);
+    }
+
+    .secondary {
+      color: var(--accent);
+      background: linear-gradient(160deg, rgba(30, 41, 74, 0.95), rgba(10, 15, 30, 0.98));
+      border: 1px solid rgba(243, 211, 153, 0.36);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .danger {
+      color: #ffe4e6;
+      background: linear-gradient(150deg, #be123c, #7f1d1d);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+    }
+
+    /* 3D Главное меню (2 кнопки) */
+    .home-menu {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      perspective: 900px;
+    }
     .home-btn {
-      margin: 0; padding: 16px 12px; border-radius: 18px;
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-      background: linear-gradient(145deg, rgba(35, 47, 84, 0.92), rgba(15, 20, 38, 0.96));
-      border: 1px solid rgba(240,207,149,.34); color: var(--text);
+      margin: 0;
+      padding: 15px 12px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      background: linear-gradient(155deg, rgba(44, 60, 108, 0.92), rgba(14, 20, 38, 0.98));
+      border: 1px solid rgba(243, 211, 153, 0.34);
+      transform: perspective(800px) rotateX(4deg);
+      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
     .home-btn.active {
-      background: linear-gradient(135deg, #f7dfaf, var(--accent-2)); color: #141726;
-      border-color: transparent;
+      color: #141726;
+      border-color: rgba(255, 245, 214, 0.8);
+      background: linear-gradient(145deg, #fff0cc, var(--accent) 52%, var(--accent-2));
+      transform: perspective(800px) rotateX(0deg) translateY(-1px);
     }
-    .home-btn span { font-size: 24px; line-height: 1; }
-    .home-btn b { font-size: 14px; }
+    .home-btn .ico {
+      font-size: 25px;
+      line-height: 1;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+    }
+    .home-btn b { font-size: 13px; letter-spacing: 0.2px; }
 
-    /* Новогодний баннер внутри блокировки Сообщений */
+    .screen-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .screen-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--accent);
+      text-shadow: 0 2px 10px rgba(243, 211, 153, 0.25);
+    }
+
+    /* 3D Новогодний баннер на блокировке сообщений */
     .xmas-banner {
-      padding: 14px 12px; margin-bottom: 12px; border-radius: 18px; text-align: center;
+      position: relative;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+      border-radius: 20px;
+      text-align: center;
+      overflow: hidden;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255,255,255,.16), transparent 45%),
-        linear-gradient(135deg, #1b3a34, #281b3d 65%, #4a1d28);
-      border: 1px solid rgba(240,207,149,.35);
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.22), transparent 45%),
+        linear-gradient(135deg, #133b35, #271a42 58%, #4e1a2a);
+      border: 1px solid rgba(243, 211, 153, 0.42);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      animation: bannerFloat 4.2s ease-in-out infinite;
     }
-    .garland { display: flex; justify-content: space-around; font-size: 13px; letter-spacing: 2px; margin-bottom: 6px; }
-    .xmas-title { margin: 0; font-size: 18px; font-weight: 800; color: var(--accent); }
-    .xmas-sub { margin: 4px 0 0; font-size: 12px; color: #e2e8f0; opacity: .9; }
+    @keyframes bannerFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .garland {
+      display: flex;
+      justify-content: space-around;
+      font-size: 14px;
+      margin-bottom: 6px;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+    .xmas-title { margin: 0; font-size: 19px; font-weight: 900; color: var(--accent); }
+    .xmas-sub { margin: 4px 0 0; font-size: 12px; color: #e2e8f0; opacity: 0.92; }
 
-    .screen-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-    .screen-title { font-weight: 800; color: var(--accent); font-size: 15px; }
+    /* Реалистичная 3D-доска шашек */
+    .turn-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .board-stage {
+      perspective: 1050px;
+      padding: 4px 0 8px;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-template-rows: repeat(8, minmax(0, 1fr));
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid rgba(243, 211, 153, 0.78);
+      transform: rotateX(11deg);
+      transform-style: preserve-3d;
+      box-shadow:
+        0 24px 36px rgba(0, 0, 0, 0.65),
+        0 8px 0 #5b3b17,
+        inset 0 0 0 2px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease;
+    }
+    .cell {
+      position: relative;
+      display: grid;
+      place-items: center;
+      user-select: none;
+      min-width: 0;
+      min-height: 0;
+    }
+    .dark {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.35)),
+        #16223d;
+    }
+    .light {
+      background:
+        radial-gradient(circle at 30% 25%, #fff9eb, #e3d2b3 75%, #cbb58d);
+    }
+    .sel {
+      outline: 3px solid var(--emerald);
+      outline-offset: -3px;
+      z-index: 3;
+      box-shadow: inset 0 0 18px rgba(52, 211, 153, 0.45);
+    }
+    .piece {
+      width: 76%;
+      height: 76%;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 900;
+      transform: translateZ(8px);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .sel .piece {
+      transform: translateY(-3px) scale(1.08);
+    }
+    .piece.w {
+      color: #192238;
+      background:
+        radial-gradient(circle at 32% 26%, #ffffff 0%, #e5ecf7 52%, #9aa8c4 100%);
+      border: 2px solid #cbd5e1;
+      box-shadow:
+        0 6px 0 #64748b,
+        0 12px 18px rgba(0, 0, 0, 0.55),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    }
+    .piece.b {
+      color: #2b1702;
+      background:
+        radial-gradient(circle at 32% 26%, #fff0b8 0%, #dfa132 55%, #8c5308 100%);
+      border: 2px solid #f7d58b;
+      box-shadow:
+        0 6px 0 #5c3303,
+        0 12px 18px rgba(0, 0, 0, 0.58),
+        inset 0 2px 4px rgba(255, 250, 220, 0.75);
+    }
 
     /* Полноэкранный режим сообщений */
-    .app.chat-fullscreen { max-width: 100%; padding: 0; gap: 0; height: 100dvh; }
+    .app.chat-fullscreen {
+      max-width: 100%;
+      height: 100dvh;
+      padding: calc(env(safe-area-inset-top, 0px) + var(--tg-top)) 10px calc(env(safe-area-inset-bottom, 0px) + 10px);
+      gap: 0;
+    }
     .app.chat-fullscreen > #homeMenuCard { display: none; }
     .app.chat-fullscreen #screen-chat {
-      display: flex; flex-direction: column; height: 100dvh; border-radius: 0; border: 0; padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      border-radius: 22px;
     }
-    .app.chat-fullscreen #chatBody { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    .app.chat-fullscreen #chatBody {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
     .app.chat-fullscreen #mainChatLog { flex: 1; max-height: none; min-height: 0; }
 
-    /* Доска шашек */
-    .turn-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 8px; gap: 8px; }
-    .board {
-      display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr));
-      width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden;
-      border: 2px solid rgba(240,207,149,.75);
-    }
-    .cell { width: 100%; height: 100%; min-width: 0; min-height: 0; display: grid; place-items: center; user-select: none; position: relative; }
-    .dark { background: #19243f; }
-    .light { background: #efe4cf; }
-    .sel { outline: 3px solid var(--emerald); outline-offset: -3px; z-index: 2; }
-    .piece {
-      width: 74%; height: 74%; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 900;
-      box-shadow: 0 4px 8px rgba(0,0,0,.45), inset 0 2px 3px rgba(255,255,255,.45);
-    }
-    .piece.w { background: radial-gradient(circle at 32% 28%, #ffffff, #cdd6e8); border: 2px solid #8f9bb5; color: #1b2438; }
-    .piece.b { background: radial-gradient(circle at 32% 28%, #ffe599, #c58518); border: 2px solid #7d4e06; color: #2b1800; }
-
-    /* GIF и чат */
     .gif-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-top: 4px; flex-shrink: 0; }
     .gif-chip {
-      width: auto; margin: 0; padding: 6px 10px; font-size: 11px; border-radius: 999px;
-      background: var(--glass); color: var(--accent); border: 1px solid rgba(240,207,149,.3); white-space: nowrap;
+      width: auto;
+      margin: 0;
+      padding: 6px 11px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: var(--glass);
+      color: var(--accent);
+      border: 1px solid rgba(243, 211, 153, 0.34);
+      white-space: nowrap;
+      box-shadow: none;
     }
-    .log { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+    .log {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 2px;
+    }
     .msg {
-      background: rgba(10, 15, 30, 0.86); border: 1px solid rgba(240,207,149,.12);
-      padding: 8px 10px; border-radius: 13px; font-size: 13px;
+      background: rgba(9, 14, 28, 0.88);
+      border: 1px solid rgba(243, 211, 153, 0.14);
+      padding: 9px 11px;
+      border-radius: 14px;
+      font-size: 13px;
+      animation: msgIn 0.2s ease-out;
+    }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .msg small { color: var(--muted); display: block; margin-bottom: 3px; font-size: 11px; }
-    .msg img, .msg video { display: block; max-width: 100%; max-height: 200px; border-radius: 10px; margin-top: 6px; object-fit: cover; }
-    .media-actions { margin-top: 4px; display: flex; gap: 6px; }
-    .mini-btn { width: auto; margin: 0; padding: 4px 8px; font-size: 10px; border-radius: 8px; }
+    .msg img, .msg video {
+      display: block;
+      max-width: 100%;
+      max-height: 210px;
+      border-radius: 12px;
+      margin-top: 6px;
+      object-fit: cover;
+    }
+    .media-actions { margin-top: 5px; display: flex; gap: 6px; }
+    .mini-btn { width: auto; margin: 0; padding: 5px 9px; font-size: 10px; border-radius: 9px; }
 
-    .danger { background: linear-gradient(135deg, #991b1b, #7f1d1d); color: #fee2e2; }
-    .secondary { background: rgba(11,16,32,.9); color: var(--accent); border: 1px solid rgba(240,207,149,.35); }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="app" id="app">
-    <!-- Главное меню: только 2 кнопки -->
     <section class="card" id="homeMenuCard">
       <div class="home-menu">
-        <button class="home-btn active" id="navGameBtn">
-          <span>♟️</span>
+        <button class="home-btn active" id="navGameBtn" type="button">
+          <span class="ico">♟️</span>
           <b>Играть в шашки</b>
         </button>
-        <button class="home-btn" id="navChatBtn">
-          <span>💬</span>
+        <button class="home-btn" id="navChatBtn" type="button">
+          <span class="ico">💬</span>
           <b>Сообщения</b>
         </button>
       </div>
     </section>
 
-    <!-- 1. Играть в шашки (открыто сразу, без кнопки "Нигор келди") -->
     <section class="card" id="screen-game">
       <div class="screen-head">
         <span class="screen-title">Играть в шашки</span>
-        <button class="pill secondary" id="modeBtn">Свой цвет</button>
+        <button class="pill secondary" id="modeBtn" type="button">Свой цвет</button>
       </div>
       <div class="turn-bar"><span id="turnStatus">Ход: белые</span></div>
-      <div class="board" id="board"></div>
-      <div class="row" style="margin-top:8px;">
-        <button class="pill" style="flex:1;" id="winBtn">Засчитать победу мне</button>
-        <button class="pill" style="flex:1;" id="resetBtn">Сброс</button>
+      <div class="board-stage">
+        <div class="board" id="board"></div>
       </div>
-      <div style="margin-top:10px;border-top:1px solid rgba(240,207,149,.18);padding-top:8px;">
+      <div class="row" style="margin-top:8px;">
+        <button class="pill" style="flex:1;" id="winBtn" type="button">Засчитать победу мне</button>
+        <button class="pill" style="flex:1;" id="resetBtn" type="button">Сброс</button>
+      </div>
+      <div style="margin-top:12px;border-top:1px solid rgba(243,211,153,.2);padding-top:9px;">
         <div style="font-size:12px;color:var(--accent);margin-bottom:4px;">Мини-чат во время игры</div>
-        <div class="log" id="gameChatLog" style="max-height:110px;"></div>
+        <div class="log" id="gameChatLog" style="max-height:115px;"></div>
         <div class="row">
           <input id="gameChatInput" placeholder="Коротко в игру..." style="margin:0;" />
-          <button class="pill" id="sendGameChat">➤</button>
+          <button class="pill" id="sendGameChat" type="button">➤</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. Сообщения (заблокированы кодом 2027, во весь экран после входа) -->
     <section class="card hidden" id="screen-chat">
       <div id="chatLockBox">
         <div class="xmas-banner">
@@ -180,23 +399,23 @@
         </div>
         <div style="text-align:center;color:var(--muted);font-size:13px;">Раздел «Сообщения» заблокирован</div>
         <input id="chatPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" autocorrect="off" placeholder="Введите код" />
-        <button id="unlockChatBtn">Открыть сообщения</button>
-        <button class="secondary" id="backToGameFromLockBtn">Назад к шашкам</button>
+        <button id="unlockChatBtn" type="button">Открыть сообщения</button>
+        <button class="secondary" id="backToGameFromLockBtn" type="button">Назад к шашкам</button>
         <div id="chatLockErr" style="color:#fca5a5;font-size:13px;margin-top:8px;text-align:center;"></div>
       </div>
 
       <div id="chatBody" class="hidden">
         <div class="screen-head">
-          <button class="pill secondary" id="backToGameBtn">← Шашки</button>
-          <button class="pill secondary" id="clearBothChatsBtn">Очистить оба</button>
-          <button class="pill danger" id="nigorKeldiBtn">Нигор келди</button>
+          <button class="pill secondary" id="backToGameBtn" type="button">← Шашки</button>
+          <button class="pill secondary" id="clearBothChatsBtn" type="button">Очистить оба</button>
+          <button class="pill danger" id="nigorKeldiBtn" type="button">Нигор келди</button>
         </div>
 
         <div class="gif-bar" id="gifPresets">
-          <button class="gif-chip" data-gif="https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif">👍 Класс</button>
-          <button class="gif-chip" data-gif="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">🎉 Ура</button>
-          <button class="gif-chip" data-gif="https://media.giphy.com/media/26AHONQ79FdWTeAIy/giphy.gif">❤️ Обнимаю</button>
-          <button class="gif-chip" data-gif="https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif">🤯 Вау</button>
+          <button class="gif-chip" type="button" data-gif="https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif">👍 Класс</button>
+          <button class="gif-chip" type="button" data-gif="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">🎉 Ура</button>
+          <button class="gif-chip" type="button" data-gif="https://media.giphy.com/media/26AHONQ79FdWTeAIy/giphy.gif">❤️ Обнимаю</button>
+          <button class="gif-chip" type="button" data-gif="https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif">🤯 Вау</button>
         </div>
         <div class="gif-bar hidden" id="savedGifBar"></div>
 
@@ -204,8 +423,8 @@
 
         <div class="row" style="margin-top:8px;flex-shrink:0;">
           <input id="mainChatInput" placeholder="Сообщение или ссылка на GIF..." style="margin:0;" />
-          <button class="pill secondary" id="gifUrlBtn">GIF</button>
-          <button class="pill" id="sendMainChat">➤</button>
+          <button class="pill secondary" id="gifUrlBtn" type="button">GIF</button>
+          <button class="pill" id="sendMainChat" type="button">➤</button>
         </div>
       </div>
     </section>
@@ -218,7 +437,22 @@
     const CHAT_PIN = '2027';
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg && tg.ready) tg.ready();
+    if (tg) {
+      if (tg.ready) tg.ready();
+      if (tg.expand) tg.expand();
+      const applyTgInsets = () => {
+        const topInset =
+          (tg.contentSafeAreaInset && tg.contentSafeAreaInset.top) ||
+          (tg.safeAreaInset && tg.safeAreaInset.top) || 0;
+        const pad = Math.max(64, Number(topInset) + 18);
+        document.documentElement.style.setProperty('--tg-top', pad + 'px');
+      };
+      applyTgInsets();
+      if (tg.onEvent) {
+        tg.onEvent('safeAreaChanged', applyTgInsets);
+        tg.onEvent('contentSafeAreaChanged', applyTgInsets);
+      }
+    }
 
     const tgId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : null;
     const userId = Number(tgId || localStorage.getItem('nihola_uid') || OWNER_ID);
@@ -229,7 +463,6 @@
     let freeSeatMode = false;
     let offlineMode = false;
     let clearedAt = 0;
-    let syncTimer = null;
 
     let localState = {
       messages: [],
@@ -257,7 +490,7 @@
         document.getElementById('app').classList.remove('chat-fullscreen');
         document.getElementById('chatLockBox').classList.remove('hidden');
         document.getElementById('chatBody').classList.add('hidden');
-        document.getElementById('chatPin').focus();
+        setTimeout(() => document.getElementById('chatPin').focus(), 60);
       } else {
         document.getElementById('app').classList.add('chat-fullscreen');
         document.getElementById('chatLockBox').classList.add('hidden');
@@ -305,7 +538,6 @@
       document.getElementById('chatPin').value = '';
       errEl.textContent = '';
       showChat();
-      if (!syncTimer) syncTimer = setInterval(sync, 2500);
     };
 
     document.getElementById('nigorKeldiBtn').onclick = () => {
@@ -337,194 +569,4 @@
       try { return new URL(url).protocol === 'https:'; } catch { return false; }
     }
     function getSavedGifs() {
-      try { return JSON.parse(localStorage.getItem('nihola_saved_gifs') || '[]'); } catch { return []; }
-    }
-    function saveGif(url) {
-      if (!isSafeMediaUrl(url)) return;
-      const list = Array.from(new Set([url, ...getSavedGifs()])).slice(0, 12);
-      localStorage.setItem('nihola_saved_gifs', JSON.stringify(list));
-      renderSavedGifs();
-    }
-    function renderSavedGifs() {
-      const bar = document.getElementById('savedGifBar');
-      const list = getSavedGifs();
-      if (!list.length) { bar.classList.add('hidden'); return; }
-      bar.classList.remove('hidden');
-      bar.innerHTML = list.map((u, i) => `<button class="gif-chip" data-saved="${escapeHtml(u)}">⭐ GIF ${i + 1}</button>`).join('');
-      bar.querySelectorAll('[data-saved]').forEach(btn => {
-        btn.onclick = () => sendChat('main', 'mainChatInput', btn.dataset.saved);
-      });
-    }
-
-    async function sendChat(channel, inputId, forceGifUrl) {
-      const inp = document.getElementById(inputId);
-      const raw = (forceGifUrl || inp.value).trim();
-      if (!raw) return;
-      if (!forceGifUrl) inp.value = '';
-
-      const payload = {
-        id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 6),
-        userId, sender: userName, text: raw, channel, ts: Date.now(), time: nowTime()
-      };
-      if (forceGifUrl || (/^https?:\/\//i.test(raw) && /\.(gif|mp4|webm)(\?|$)/i.test(raw))) {
-        if (!isSafeMediaUrl(raw)) return;
-        payload.mediaType = /\.(mp4|webm)(\?|$)/i.test(raw) ? 'video' : 'gif';
-        payload.mediaUrl = raw;
-      }
-
-      localState.messages.push(payload);
-      clearedAt = 0;
-      renderChats(localState.messages);
-
-      if (!offlineMode) {
-        try {
-          await fetch(`${API_URL}/api/chat`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          await sync();
-        } catch {}
-      }
-    }
-
-    document.getElementById('sendMainChat').onclick = () => sendChat('main', 'mainChatInput');
-    document.getElementById('sendGameChat').onclick = () => sendChat('game', 'gameChatInput');
-    document.getElementById('gifUrlBtn').onclick = () => {
-      const url = document.getElementById('mainChatInput').value.trim();
-      if (!isSafeMediaUrl(url)) {
-        if (tg && tg.showAlert) tg.showAlert('Вставьте https-ссылку на GIF');
-        return;
-      }
-      sendChat('main', 'mainChatInput', url);
-    };
-    document.querySelectorAll('#gifPresets .gif-chip').forEach(chip => {
-      chip.onclick = () => sendChat('main', 'mainChatInput', chip.dataset.gif);
-    });
-
-    document.getElementById('winBtn').onclick = async () => {
-      const k = String(userId);
-      localState.streaks[k] = (localState.streaks[k] || 0) + 1;
-      localState.streaks.gamesPlayed = (localState.streaks.gamesPlayed || 0) + 1;
-      if (!offlineMode) {
-        try {
-          await fetch(`${API_URL}/api/streak/win`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ userId, winnerId: userId })
-          });
-          await sync();
-        } catch {}
-      }
-    };
-
-    function escapeHtml(s) {
-      return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-    }
-
-    function renderChats(messages) {
-      const msgs = (messages || []).filter(m => (m.ts || 0) > clearedAt);
-      const renderMsgs = list => list.map(m => {
-        const url = m.mediaUrl || (/^https:\/\//i.test(m.text || '') ? m.text.trim() : '');
-        let media = '', saveBtn = '';
-        if (url && isSafeMediaUrl(url)) {
-          media = m.mediaType === 'video'
-            ? `<video src="${escapeHtml(url)}" autoplay loop muted playsinline></video>`
-            : `<img src="${escapeHtml(url)}" alt="GIF" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{textContent:'GIF не загрузился: ${escapeHtml(url)}'}))" />`;
-          saveBtn = `<div class="media-actions"><button class="mini-btn secondary" onclick="saveGif('${escapeHtml(url)}')">⭐ В Мои GIF</button></div>`;
-        }
-        const caption = url && m.text === url ? '' : escapeHtml(m.text || '');
-        return `<div class="msg"><small>${escapeHtml(m.sender)} • ${escapeHtml(m.time || '')}</small>${caption}${media}${saveBtn}</div>`;
-      }).join('');
-
-      document.getElementById('mainChatLog').innerHTML = renderMsgs(msgs.filter(m => m.channel !== 'game'));
-      document.getElementById('gameChatLog').innerHTML = renderMsgs(msgs.filter(m => m.channel === 'game'));
-    }
-
-    async function sync() {
-      if (offlineMode) { renderChats(localState.messages); return; }
-      try {
-        const res = await fetch(`${API_URL}/api/sync?userId=${userId}`);
-        if (!res.ok) return;
-        const data = await res.json();
-        localState.messages = data.messages || [];
-        renderChats(localState.messages);
-      } catch {}
-    }
-
-    let board = [], sel = null, turn = 'w';
-    function initBoard() {
-      board = Array.from({ length: 8 }, (_, r) =>
-        Array.from({ length: 8 }, (_, c) => ((r + c) % 2 === 1 ? (r < 3 ? 'b' : r > 4 ? 'w' : '') : ''))
-      );
-      sel = null; turn = 'w'; renderBoard();
-    }
-    function canControlColor(color) { return freeSeatMode ? true : (turn === myColor() && color === myColor()); }
-    function renderBoard() {
-      const el = document.getElementById('board');
-      el.innerHTML = '';
-      const turnText = turn === 'w' ? 'белые' : 'жёлтые';
-      const lockHint = freeSeatMode ? ' (оба цвета)' : (turn === myColor() ? ' (ваш ход)' : ' (ждём соперника)');
-      document.getElementById('turnStatus').textContent = `Ход: ${turnText}${lockHint}`;
-
-      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-        const cell = document.createElement('div');
-        cell.className = `cell ${(r + c) % 2 === 1 ? 'dark' : 'light'}`;
-        if (sel && sel[0] === r && sel[1] === c) cell.classList.add('sel');
-        const p = board[r][c];
-        if (p) {
-          const piece = document.createElement('div');
-          piece.className = `piece ${p[0]}`;
-          if (p.endsWith('k')) piece.textContent = '♛';
-          cell.appendChild(piece);
-        }
-        cell.onclick = () => {
-          if (!sel) { if (board[r][c] && board[r][c][0] === turn && canControlColor(turn)) { sel = [r, c]; renderBoard(); } return; }
-          const [sr, sc] = sel;
-          const piece = board[sr][sc];
-          const isKing = piece && piece.endsWith('k');
-          const dr = r - sr, dc = Math.abs(c - sc);
-          const stepR = Math.sign(dr), stepC = Math.sign(c - sc);
-          if (piece && !board[r][c] && (r + c) % 2 === 1 && canControlColor(turn)) {
-            let moved = false;
-            if (!isKing) {
-              const forward = turn === 'w' ? -1 : 1;
-              if (dc === 1 && dr === forward) { board[r][c] = piece; board[sr][sc] = ''; moved = true; }
-              else if (dc === 2 && Math.abs(dr) === 2) {
-                const mr = (r + sr) / 2, mc = (c + sc) / 2;
-                if (board[mr][mc] && board[mr][mc][0] !== turn) { board[r][c] = piece; board[sr][sc] = ''; board[mr][mc] = ''; moved = true; }
-              }
-            } else if (dc > 0 && dc === Math.abs(dr)) {
-              let enemies = [], rr = sr + stepR, cc = sc + stepC;
-              while (rr !== r && cc !== c) {
-                const cp = board[rr][cc];
-                if (cp) { if (cp[0] === turn) { enemies = ['blocked']; break; } enemies.push([rr, cc]); }
-                rr += stepR; cc += stepC;
-              }
-              if (enemies.length === 0) { board[r][c] = piece; board[sr][sc] = ''; moved = true; }
-              else if (enemies.length === 1 && enemies[0] !== 'blocked') {
-                const [er, ec] = enemies[0];
-                board[r][c] = piece; board[sr][sc] = ''; board[er][ec] = ''; moved = true;
-              }
-            }
-            if (moved) {
-              if ((turn === 'w' && r === 0) || (turn === 'b' && r === 7)) board[r][c] = `${turn}k`;
-              turn = turn === 'w' ? 'b' : 'w';
-            }
-          }
-          sel = null; renderBoard();
-        };
-        el.appendChild(cell);
-      }
-    }
-    document.getElementById('modeBtn').onclick = () => {
-      freeSeatMode = !freeSeatMode;
-      document.getElementById('modeBtn').textContent = freeSeatMode ? '2 игрока' : 'Свой цвет';
-      sel = null; renderBoard();
-    };
-    document.getElementById('resetBtn').onclick = initBoard;
-    initBoard();
-    sync();
-    syncTimer = setInterval(sync, 2500);
-  </script>
-</body>
-</html>
+      try { return JSON.parse(localStorage.getItem('nihola_saved_gi
